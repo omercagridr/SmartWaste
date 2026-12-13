@@ -84,15 +84,25 @@ python -m pytest -v
 
 ### Parity with the notebook
 
-1. Open `notebook/parity_reference.ipynb` in Colab, upload the three model files and three photos, run all cells.
-2. Put the downloaded `parity_reference.json` and the same three photos in `tests/parity_images/`.
+1. Open `notebook/parity_reference.ipynb` in Colab, upload the three model files and the three photos in `tests/parity_images/`, run all cells.
+2. Put the downloaded `parity_reference.json` in `tests/parity_images/`.
 3. `python -m pytest tests/test_parity.py -v -s` — passes if every class probability differs by less than 0.001.
 
 *TODO: table of the three images with notebook vs app probabilities for the top class.*
 
 ### Unseen photos (not from RealWaste)
 
-*TODO: at least three of your own photos of waste items (no people in them), with the predicted class and confidence, including one the model gets wrong.*
+Five TrashNet photos (MIT licence, see `tests/unseen_images/SOURCE.md`), one per shared class, chosen by a fixed rule before running the model. Predictions from the app's inference code:
+
+| Photo | Actual | Prediction | Confidence | Correct? |
+|---|---|---|---:|---|
+| `trashnet_glass1.jpg` | Glass | Glass | 0.969 | yes |
+| `trashnet_metal1.jpg` | Metal | Metal | 0.548 | yes (Glass 0.442 close behind) |
+| `trashnet_paper1.jpg` | Paper | Cardboard | 0.913 | no |
+| `trashnet_plastic1.jpg` | Plastic | Cardboard | 0.583 | no |
+| `trashnet_cardboard1.jpg` | Cardboard | Miscellaneous Trash | 0.424 | no (flagged as low confidence) |
+
+Two of five are correct, far below the validation accuracy. TrashNet photos show single items on a plain white background, unlike RealWaste's landfill photos, so this is a clear domain-shift effect. The confident paper → cardboard error shows why the confidence should not be read as a probability.
 
 ### CPU inference time
 
@@ -102,7 +112,9 @@ python scripts/measure_latency.py path/to/photo.jpg
 
 Reports the median of 30 predictions after 5 warm-up runs (preprocessing + forward pass).
 
-*TODO: paste the output and your laptop model/CPU.*
+Development container (Linux, 4-thread Intel Xeon @ 2.30 GHz, Python 3.13, torch 2.14.1), `trashnet_glass1.jpg`: model load 0.12 s, median 15.6 ms per prediction (min 14.8, max 25.7 ms).
+
+*TODO: the same measurement on my laptop, with its CPU model.*
 
 ## Limitations
 
@@ -116,5 +128,6 @@ Reports the median of 30 predictions after 5 warm-up runs (preprocessing + forwa
 ## Credits and AI use
 
 - ResNet-18 architecture and ImageNet weights: torchvision (BSD-3-Clause). RealWaste dataset: Single et al., 2023, UCI, CC BY 4.0.
+- Unseen test photos: TrashNet (G. Thung and M. Yang, 2016), MIT licence.
 - Flask upload handling follows the Flask documentation (file uploads pattern).
 - Generative AI: ChatGPT helped with the Milestone 2 notebook, and Claude (Anthropic) helped write the Milestone 3 app structure, tests and this README. I reviewed, ran and tested the code myself; all reported results come from my own runs.
