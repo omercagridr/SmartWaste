@@ -57,4 +57,5 @@ def create_app(predictor=None):
 
 if __name__ == "__main__":
     # 127.0.0.1: only this laptop can open the app. debug=False for the demo.
-    create_app().run(host="127.0.0.1", port=5000, debug=False)
+    # Port 5050, not 5000: on macOS 12+ port 5000 is used by AirPlay Receiver.
+    create_app().run(host="127.0.0.1", port=5050, debug=False)

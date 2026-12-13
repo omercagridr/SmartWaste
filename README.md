@@ -52,7 +52,7 @@ The app reads image size, normalisation values, class order and the weights file
 
 ## Setup and run
 
-Python 3.12 or newer.
+Python 3.12 or newer. On a Mac: Apple Silicon and macOS 14 or newer (torch 2.14.1 has no Intel-Mac wheels); use `python3` if `python` is not found.
 
 *TODO: replace with the commands exactly as you ran them, and the output you got.*
 
@@ -60,12 +60,12 @@ Python 3.12 or newer.
 git clone https://github.com/<your-username>/SmartWaste.git
 cd SmartWaste
 python -m venv .venv
-# Windows: .venv\Scripts\activate     macOS/Linux: source .venv/bin/activate
+# macOS/Linux: source .venv/bin/activate     Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 python app.py
 ```
 
-Then open http://127.0.0.1:5000 in a browser.
+Then open http://127.0.0.1:5050 in a browser.
 
 On Linux, `pip install torch` downloads the large CUDA build. The CPU-only build is smaller:
 `pip install torch==2.14.1 torchvision==0.29.1 --index-url https://download.pytorch.org/whl/cpu` before the line above.
