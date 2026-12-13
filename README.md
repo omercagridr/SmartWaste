@@ -1,0 +1,113 @@
+# SmartWaste — waste material classification
+
+SmartWaste is a small Flask web app that takes a photo of one waste item and predicts its main material (one of nine RealWaste categories), together with the model's confidence. It runs locally on a laptop CPU and does not need the internet once it is installed. It is an educational prototype for the MSc module *Deep Learning Applications* (CMP020L016), not a recycling guide.
+
+> **TODO before submission (Omer):** every block marked *TODO* below must be filled in with output copied from your own terminal. Do not leave example numbers in.
+
+## Model and data
+
+- **Model:** ResNet-18 pretrained on ImageNet (torchvision), last layer replaced with a 9-class linear layer. Partial fine-tuning: `layer4` (lr 1e-5) and `fc` (lr 5e-4), AdamW, cross-entropy, BatchNorm statistics kept frozen. Selected by validation macro-F1.
+- **Data:** RealWaste [UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/908/realwaste), 4,752 photos, 9 classes, licence listed by UCI as CC BY 4.0. The dataset is not included in this repository; the training notebook downloads it.
+- **Split:** group-aware 70/15/15 split (3,325 / 713 / 714), seed 42. The test set has not been used yet.
+- **Validation results** (713 validation images, not the test set):
+
+| Model | Accuracy | Macro-F1 |
+|---|---:|---:|
+| HOG + linear SVM (classic baseline) | 0.3675 | 0.3620 |
+| ResNet-18, frozen backbone (deep learning baseline) | 0.7574 | 0.7558 |
+| **ResNet-18, partial fine-tuning (used in the app)** | **0.8233** | **0.8344** |
+
+Training notebook: `notebook/SmartWaste_Milestone2_No_Blank_Plot.ipynb` — Colab link: *TODO*
+
+## Project structure
+
+```
+app.py                  Flask routes and upload checks only
+src/model.py            builds ResNet-18 from config.json and loads the weights
+src/preprocessing.py    the same validation transform as the notebook
+src/inference.py        Predictor: loads the model once, predict()
+templates/, static/     the web page
+model/                  config.json, classes.json, resnet18_partial.pth
+tests/                  smoke, invalid input and parity tests
+scripts/measure_latency.py   CPU timing for one prediction
+notebook/               training notebook and parity_reference.ipynb
+```
+
+How a request flows: browser → `POST /predict` in `app.py` (checks the file) → `Predictor.predict()` in `src/inference.py` → `src/preprocessing.py` (EXIF rotation, RGB, resize 224×224, ImageNet normalisation) → ResNet-18 in `src/model.py` → softmax → page shows the top class, confidence and top-3 scores.
+
+## Model files
+
+`model/` holds the artefacts exported by the training notebook (Cell 5 writes `classes.json`, Cell 29 writes `config.json`, the training loop saves the best `state_dict` as `resnet18_partial.pth`). The weights file is about 45 MB, so it is stored in the repository (GitHub's limit is 100 MB).
+
+SHA-256 of `resnet18_partial.pth`: `ebbdd36b812a23e10949794662800261ff13fd31c396f8f4fe47b9bb5c454b33`
+
+The app reads image size, normalisation values, class order and the weights file name from these files. Nothing the training decided is typed into the app code.
+
+## Setup and run
+
+Python 3.12 or newer.
+
+*TODO: replace with the commands exactly as you ran them, and the output you got.*
+
+```bash
+git clone https://github.com/<your-username>/SmartWaste.git
+cd SmartWaste
+python -m venv .venv
+# Windows: .venv\Scripts\activate     macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+python app.py
+```
+
+Then open http://127.0.0.1:5000 in a browser.
+
+On Linux, `pip install torch` downloads the large CUDA build. The CPU-only build is smaller:
+`pip install torch==2.14.1 torchvision==0.29.1 --index-url https://download.pytorch.org/whl/cpu` before the line above.
+
+## Testing
+
+```bash
+python -m pytest -v
+```
+
+- `tests/test_smoke.py` — model loads on CPU in eval mode, probabilities sum to 1, the page renders, an upload returns a prediction.
+- `tests/test_invalid_inputs.py` — no file, empty file, `.txt` file, a corrupt file named `.jpg`, a file over 10 MB. Each gets a message and status 400/413, never a crash.
+- `tests/test_parity.py` — compares the app with the notebook (see below). Skipped until the reference file exists.
+
+*TODO: paste the pytest output.*
+
+### Parity with the notebook
+
+1. Open `notebook/parity_reference.ipynb` in Colab, upload the three model files and three photos, run all cells.
+2. Put the downloaded `parity_reference.json` and the same three photos in `tests/parity_images/`.
+3. `python -m pytest tests/test_parity.py -v -s` — passes if every class probability differs by less than 0.001.
+
+*TODO: table of the three images with notebook vs app probabilities for the top class.*
+
+### Unseen photos (not from RealWaste)
+
+*TODO: at least three of your own photos of waste items (no people in them), with the predicted class and confidence, including one the model gets wrong.*
+
+### CPU inference time
+
+```bash
+python scripts/measure_latency.py path/to/photo.jpg
+```
+
+Reports the median of 30 predictions after 5 warm-up runs (preprocessing + forward pass).
+
+*TODO: paste the output and your laptop model/CPU.*
+
+## Limitations
+
+- One label per photo: it does not detect or separate several objects in one image.
+- Trained on RealWaste photos from one Australian landfill site, so lighting, backgrounds and object types differ from home photos. Accuracy on new photos will probably be lower than the validation score.
+- Glass and plastic are often confused, and Miscellaneous Trash is the weakest class (validation F1 about 0.68).
+- The confidence is a softmax score, not a calibrated probability. Scores under 50% are flagged on the page.
+- The reported numbers are validation results; the final test evaluation comes later.
+- It does not know local recycling rules.
+
+## Credits and AI use
+
+- ResNet-18 architecture and ImageNet weights: torchvision (BSD-3-Clause). RealWaste dataset: Single et al., 2023, UCI, CC BY 4.0.
+- Flask upload handling follows the Flask documentation (file uploads pattern).
+- Generative AI: ChatGPT helped with the Milestone 2 notebook, and Claude (Anthropic) helped write the Milestone 3 app structure, tests and this README. I reviewed, ran and tested the code myself; all reported results come from my own runs.

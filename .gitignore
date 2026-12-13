@@ -1,0 +1,9 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# never commit the dataset
+realwaste_data/
+RealWaste/
+*.zip
