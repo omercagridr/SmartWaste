@@ -17,6 +17,8 @@ SmartWaste is a small Flask web app that takes a photo of one waste item and pre
 | Baseline: ResNet-18, frozen backbone (only `fc` trained) | 0.7574 | 0.7558 |
 | **ResNet-18, partial fine-tuning (used in the app)** | **0.8233** | **0.8344** |
 
+*TODO: these numbers are from the Milestone 2 run. Replace them with the outputs of the re-run notebook.*
+
 Training notebook: `notebook/SmartWaste_training.ipynb` — Colab link: *TODO*
 
 ## Project structure
