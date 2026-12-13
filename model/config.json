@@ -27,6 +27,8 @@
   "seed": 42,
   "selection_metric": "validation macro-F1",
   "test_used": false,
+  "torch_version": "2.14.1+cu130",
+  "torchvision_version": "0.29.1+cu130",
   "data_source": "https://archive.ics.uci.edu/static/public/908/realwaste.zip",
   "data_license_as_listed_by_UCI": "CC BY 4.0"
 }

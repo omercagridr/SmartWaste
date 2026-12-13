@@ -17,7 +17,11 @@ SmartWaste is a small Flask web app that takes a photo of one waste item and pre
 | Baseline: ResNet-18, frozen backbone (only `fc` trained) | 0.7574 | 0.7558 |
 | **ResNet-18, partial fine-tuning (used in the app)** | **0.8233** | **0.8344** |
 
-*TODO: these numbers are from the Milestone 2 run. Replace them with the outputs of the re-run notebook.*
+Re-running the notebook on Colab (13 Dec 2026, after removing the old HOG + SVM cells) gave the same validation results and a byte-identical `resnet18_partial.pth` (SHA-256 below), so the fixed seeds and deterministic cuDNN settings made the training reproducible on the same Colab setup.
+
+The main validation errors (see `results/validation_confusion_matrix.png`): 13 plastic images predicted as glass and 12 glass as plastic, 10 metal as plastic, 10 plastic and 10 textile images as miscellaneous trash. Miscellaneous Trash has the lowest F1 (0.68). The partial model's validation macro-F1 was still rising at epoch 6, so a longer schedule might help; I have not tested that.
+
+`results/` holds the comparison table, training histories, curves, confusion matrix and the split manifest (which image is in which split) from this run.
 
 Training notebook: `notebook/SmartWaste_training.ipynb` — Colab link: *TODO*
 
@@ -33,6 +37,7 @@ model/                  config.json, classes.json, resnet18_partial.pth
 tests/                  smoke, invalid input and parity tests
 scripts/measure_latency.py   CPU timing for one prediction
 notebook/               training notebook and parity_reference.ipynb
+results/                metrics, curves, confusion matrix, split manifest
 ```
 
 How a request flows: browser → `POST /predict` in `app.py` (checks the file) → `Predictor.predict()` in `src/inference.py` → `src/preprocessing.py` (EXIF rotation, RGB, resize 224×224, ImageNet normalisation) → ResNet-18 in `src/model.py` → softmax → page shows the top class, confidence and top-3 scores.
