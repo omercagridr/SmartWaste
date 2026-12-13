@@ -6,6 +6,7 @@ SmartWaste is a small Flask web app that takes a photo of one waste item and pre
 
 ## Model and data
 
+- **Baseline:** the same pretrained ResNet-18 with the whole backbone frozen and only the new 9-class layer trained (lr 1e-3, up to 5 epochs). It shows what ImageNet features give without any fine-tuning.
 - **Model:** ResNet-18 pretrained on ImageNet (torchvision), last layer replaced with a 9-class linear layer. Partial fine-tuning: `layer4` (lr 1e-5) and `fc` (lr 5e-4), AdamW, cross-entropy, BatchNorm statistics kept frozen. Selected by validation macro-F1.
 - **Data:** RealWaste [UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/908/realwaste), 4,752 photos, 9 classes, licence listed by UCI as CC BY 4.0. The dataset is not included in this repository; the training notebook downloads it.
 - **Split:** group-aware 70/15/15 split (3,325 / 713 / 714), seed 42. The test set has not been used yet.
@@ -13,8 +14,7 @@ SmartWaste is a small Flask web app that takes a photo of one waste item and pre
 
 | Model | Accuracy | Macro-F1 |
 |---|---:|---:|
-| HOG + linear SVM (classic baseline) | 0.3675 | 0.3620 |
-| ResNet-18, frozen backbone (deep learning baseline) | 0.7574 | 0.7558 |
+| Baseline: ResNet-18, frozen backbone (only `fc` trained) | 0.7574 | 0.7558 |
 | **ResNet-18, partial fine-tuning (used in the app)** | **0.8233** | **0.8344** |
 
 Training notebook: `notebook/SmartWaste_Milestone2_No_Blank_Plot.ipynb` — Colab link: *TODO*
