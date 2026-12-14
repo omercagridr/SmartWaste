@@ -1,6 +1,8 @@
 """SmartWaste Flask app: routes and input checks only.
 
 All model code lives in src/. Run with:  python app.py
+
+AI use: written with help from Claude (Anthropic) for Milestone 3; I reviewed, ran and tested it.
 """
 import base64
 from pathlib import Path

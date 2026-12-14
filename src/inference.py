@@ -1,4 +1,7 @@
-"""Load the model once and run predictions on CPU."""
+"""Load the model once and run predictions on CPU.
+
+AI use: written with help from Claude (Anthropic) for Milestone 3; I reviewed, ran and tested it.
+"""
 import time
 
 import torch

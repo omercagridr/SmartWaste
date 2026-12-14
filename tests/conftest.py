@@ -1,3 +1,4 @@
+# AI use: written with help from Claude (Anthropic) for Milestone 3; I reviewed, ran and tested it.
 import sys
 from pathlib import Path
 

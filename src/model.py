@@ -3,6 +3,8 @@
 Everything the training notebook decided (architecture, class list, which
 checkpoint was selected) is read from model/config.json and
 model/classes.json. Nothing here is typed in by hand.
+
+AI use: written with help from Claude (Anthropic) for Milestone 3; I reviewed, ran and tested it.
 """
 import json
 from pathlib import Path
@@ -27,7 +29,7 @@ def load_config(model_dir=MODEL_DIR):
 
 
 def build_model(num_classes):
-    """Same layout as make_resnet() in the notebook (Cell 19).
+    """Same layout as make_resnet() in the training notebook (Section 5).
 
     weights=None is important: the notebook used ResNet18_Weights.DEFAULT,
     which downloads ImageNet weights from the internet. The app must work

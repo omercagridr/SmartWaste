@@ -2,6 +2,8 @@
 
 The synthetic image below only checks that the pipeline runs end to end.
 Its prediction means nothing and is not used as a result.
+
+AI use: written with help from Claude (Anthropic) for Milestone 3; I reviewed, ran and tested it.
 """
 import io
 import math

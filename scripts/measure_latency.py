@@ -6,6 +6,8 @@ The first few runs are slower (memory allocation, caches), so they are
 discarded as warm-up. We report the median of the timed runs, which is less
 affected by background activity than the mean. Timing covers preprocessing
 and the forward pass, i.e. what happens after the photo is uploaded.
+
+AI use: written with help from Claude (Anthropic) for Milestone 3; I reviewed, ran and tested it.
 """
 import argparse
 import platform

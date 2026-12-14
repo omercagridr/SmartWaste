@@ -1,4 +1,7 @@
-"""Invalid inputs must give a readable message, not a crash (HTTP 500)."""
+"""Invalid inputs must give a readable message, not a crash (HTTP 500).
+
+AI use: written with help from Claude (Anthropic) for Milestone 3; I reviewed, ran and tested it.
+"""
 import io
 
 import pytest

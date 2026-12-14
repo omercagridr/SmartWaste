@@ -4,6 +4,8 @@ tests/parity_images/parity_reference.json is written by
 notebook/parity_reference.ipynb on Colab. This test runs the same images
 through src/ (the code the Flask app uses) and compares every class
 probability. Tolerance 1e-3 means agreement to about three decimal places.
+
+AI use: written with help from Claude (Anthropic) for Milestone 3; I reviewed, ran and tested it.
 """
 import json
 from pathlib import Path

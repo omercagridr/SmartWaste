@@ -37,13 +37,14 @@ tests/                  smoke, invalid input and parity tests
 scripts/measure_latency.py   CPU timing for one prediction
 notebook/               training notebook and parity_reference.ipynb
 results/                metrics, curves, confusion matrix, split manifest
+docs/screenshots/       interface screenshots used in the Milestone 3 document
 ```
 
 How a request flows: browser → `POST /predict` in `app.py` (checks the file) → `Predictor.predict()` in `src/inference.py` → `src/preprocessing.py` (EXIF rotation, RGB, resize 224×224, ImageNet normalisation) → ResNet-18 in `src/model.py` → softmax → page shows the top class, confidence and top-3 scores.
 
 ## Model files
 
-`model/` holds the artefacts exported by the training notebook (Cell 5 writes `classes.json`, Cell 29 writes `config.json`, the training loop saves the best `state_dict` as `resnet18_partial.pth`). The weights file is about 45 MB, so it is stored in the repository (GitHub's limit is 100 MB).
+`model/` holds the artefacts exported by the training notebook (Section 2 writes `classes.json`, Section 9 writes `config.json`, and the training loop in Section 6 saves the best `state_dict` as `resnet18_partial.pth`). The weights file is about 45 MB, so it is stored in the repository (GitHub's limit is 100 MB).
 
 SHA-256 of `resnet18_partial.pth`: `ebbdd36b812a23e10949794662800261ff13fd31c396f8f4fe47b9bb5c454b33`
 
@@ -128,7 +129,7 @@ MacBook Pro, Apple M5 Pro, macOS 27.2.1, Python 3.13.13, torch 2.14.1 (5 threads
 ## Limitations
 
 - One label per photo: it does not detect or separate several objects in one image.
-- Trained on RealWaste photos from one Australian landfill site, so lighting, backgrounds and object types differ from home photos. Accuracy on new photos will probably be lower than the validation score.
+- Trained on RealWaste photos from one Australian landfill site, so lighting, backgrounds and object types differ from home photos. On five TrashNet photos (white background) only two were correct, well below the validation score.
 - Glass and plastic are often confused, and Miscellaneous Trash is the weakest class (validation F1 about 0.68).
 - The confidence is a softmax score, not a calibrated probability. Scores under 50% are flagged on the page.
 - The reported numbers are validation results; the final test evaluation comes later.
