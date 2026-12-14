@@ -21,7 +21,7 @@ The main validation errors (see `results/validation_confusion_matrix.png`): 13 p
 
 `results/` holds the comparison table, training histories, curves, confusion matrix and the split manifest (which image is in which split) from this run.
 
-Training notebook: `notebook/SmartWaste_training.ipynb` — Colab link: *TODO*
+Training notebook: `notebook/SmartWaste_training.ipynb` (outputs retained) — [Colab link](https://colab.research.google.com/drive/1Xq6ne3CHeYQFku-VsRmTMOTVdXaqlQAy?usp=sharing)
 Parity notebook: `notebook/parity_reference.ipynb` — [Colab link](https://colab.research.google.com/drive/1MJe63NM4YqrSjCb2ANgq8f0zioWND9-d?usp=sharing)
 
 ## Project structure
@@ -81,7 +81,7 @@ python -m pytest -v
 - `tests/test_invalid_inputs.py` — no file, empty file, `.txt` file, a corrupt file named `.jpg`, a file over 10 MB. Each gets a message and status 400/413, never a crash.
 - `tests/test_parity.py` — compares the app with the notebook (see below). Skipped until the reference file exists.
 
-On the MacBook: `12 passed, 3 skipped in 0.73s` before the parity reference was added (full output in `results/m3_evidence/pytest_output_macbook.txt`), and the 3 parity tests then passed separately.
+On the MacBook: `12 passed, 3 skipped in 0.73s` before the parity reference was added (full output in `results/m3_evidence/pytest_output_macbook.txt`), and the 3 parity tests then passed separately. `tests/parity_images/parity_reference.json` is now in the repository, so a fresh clone runs all 15 tests.
 
 ### Parity with the notebook
 
