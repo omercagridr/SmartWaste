@@ -1,0 +1,11 @@
+Colab (CPU runtime), notebook/parity_reference.ipynb
+
+torch 2.14.1+cpu | torchvision 0.29.1+cpu
+
+trashnet_glass1.jpg: Glass (0.9686)
+    Cardbo=0.0232 Food O=0.0000 Glass=0.9686 Metal=0.0045 Miscel=0.0018 Paper=0.0009 Plasti=0.0009 Textil=0.0002 Vegeta=0.0000
+trashnet_metal1.jpg: Metal (0.5477)
+    Cardbo=0.0032 Food O=0.0000 Glass=0.4422 Metal=0.5477 Miscel=0.0008 Paper=0.0004 Plasti=0.0056 Textil=0.0001 Vegeta=0.0000
+trashnet_paper1.jpg: Cardboard (0.9134)
+    Cardbo=0.9134 Food O=0.0000 Glass=0.0019 Metal=0.0000 Miscel=0.0099 Paper=0.0725 Plasti=0.0021 Textil=0.0002 Vegeta=0.0000
+Saved /content/parity/parity_reference.json

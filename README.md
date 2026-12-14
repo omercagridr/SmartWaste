@@ -2,8 +2,6 @@
 
 SmartWaste is a small Flask web app that takes a photo of one waste item and predicts its main material (one of nine RealWaste categories), together with the model's confidence. It runs locally on a laptop CPU and does not need the internet once it is installed. It is an educational prototype for the MSc module *Deep Learning Applications* (CMP020L016), not a recycling guide.
 
-> **TODO before submission (Omer):** every block marked *TODO* below must be filled in with output copied from your own terminal. Do not leave example numbers in.
-
 ## Model and data
 
 - **Baseline:** the same pretrained ResNet-18 with the whole backbone frozen and only the new 9-class layer trained (lr 1e-3, up to 5 epochs). It shows what ImageNet features give without any fine-tuning.
@@ -23,7 +21,7 @@ The main validation errors (see `results/validation_confusion_matrix.png`): 13 p
 
 `results/` holds the comparison table, training histories, curves, confusion matrix and the split manifest (which image is in which split) from this run.
 
-Training notebook: `notebook/SmartWaste_training.ipynb` — Colab link: *TODO*
+Training notebook: `notebook/SmartWaste_training.ipynb` — [Colab link](https://colab.research.google.com/drive/1MJe63NM4YqrSjCb2ANgq8f0zioWND9-d?usp=sharing)
 
 ## Project structure
 
@@ -54,14 +52,16 @@ The app reads image size, normalisation values, class order and the weights file
 
 Python 3.12 or newer. On a Mac: Apple Silicon and macOS 14 or newer (torch 2.14.1 has no Intel-Mac wheels); use `python3` if `python` is not found.
 
-*TODO: replace with the commands exactly as you ran them, and the output you got.*
+Tested on a MacBook Pro (Apple M5 Pro, macOS 27.2.1, Python 3.13.13) in Terminal:
 
 ```bash
-git clone https://github.com/<your-username>/SmartWaste.git
+cd ~/Desktop
+git clone https://github.com/omercagridr/SmartWaste.git
 cd SmartWaste
-python -m venv .venv
-# macOS/Linux: source .venv/bin/activate     Windows: .venv\Scripts\activate
+python3 -m venv .venv
+source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
+python -m pytest -v
 python app.py
 ```
 
@@ -80,7 +80,7 @@ python -m pytest -v
 - `tests/test_invalid_inputs.py` — no file, empty file, `.txt` file, a corrupt file named `.jpg`, a file over 10 MB. Each gets a message and status 400/413, never a crash.
 - `tests/test_parity.py` — compares the app with the notebook (see below). Skipped until the reference file exists.
 
-*TODO: paste the pytest output.*
+On the MacBook: `12 passed, 3 skipped in 0.73s` before the parity reference was added (full output in `results/m3_evidence/pytest_output_macbook.txt`), and the 3 parity tests then passed separately.
 
 ### Parity with the notebook
 
@@ -88,7 +88,15 @@ python -m pytest -v
 2. Put the downloaded `parity_reference.json` in `tests/parity_images/`.
 3. `python -m pytest tests/test_parity.py -v -s` — passes if every class probability differs by less than 0.001.
 
-*TODO: table of the three images with notebook vs app probabilities for the top class.*
+Notebook on Colab (CPU runtime, torch 2.14.1+cpu) against the app's `src/` code on the MacBook (torch 2.14.1, arm64):
+
+| Photo | Notebook top class | App top class | Largest difference over 9 classes |
+|---|---|---|---:|
+| `trashnet_glass1.jpg` | Glass 0.9686 | Glass 0.969 | 1.12e-08 |
+| `trashnet_metal1.jpg` | Metal 0.5477 | Metal 0.548 | 5.96e-07 |
+| `trashnet_paper1.jpg` | Cardboard 0.9134 | Cardboard 0.913 | 1.49e-07 |
+
+All differences are at least three orders of magnitude below the 0.001 tolerance. Outputs: `results/m3_evidence/parity_colab_output.txt` and `parity_output_macbook.txt`.
 
 ### Unseen photos (not from RealWaste)
 
@@ -102,7 +110,7 @@ Five TrashNet photos (MIT licence, see `tests/unseen_images/SOURCE.md`), one per
 | `trashnet_plastic1.jpg` | Plastic | Cardboard | 0.583 | no |
 | `trashnet_cardboard1.jpg` | Cardboard | Miscellaneous Trash | 0.424 | no (flagged as low confidence) |
 
-Two of five are correct, far below the validation accuracy. TrashNet photos show single items on a plain white background, unlike RealWaste's landfill photos, so this is a clear domain-shift effect. The confident paper → cardboard error shows why the confidence should not be read as a probability.
+These came from my development container; the MacBook gave the same glass prediction (0.969) in the latency run, and parity shows the two machines agree to below 1e-6. Two of five are correct, far below the validation accuracy. TrashNet photos show single items on a plain white background, unlike RealWaste's landfill photos, so this is a clear domain-shift effect. The confident paper → cardboard error shows why the confidence should not be read as a probability.
 
 ### CPU inference time
 
@@ -114,7 +122,7 @@ Reports the median of 30 predictions after 5 warm-up runs (preprocessing + forwa
 
 Development container (Linux, 4-thread Intel Xeon @ 2.30 GHz, Python 3.13, torch 2.14.1), `trashnet_glass1.jpg`: model load 0.12 s, median 15.6 ms per prediction (min 14.8, max 25.7 ms).
 
-*TODO: the same measurement on my laptop, with its CPU model.*
+MacBook Pro, Apple M5 Pro, macOS 27.2.1, Python 3.13.13, torch 2.14.1 (5 threads), same photo: model load 0.15 s, **median 9.2 ms** per prediction (mean 9.3, min 9.1, max 10.2 ms). Output: `results/m3_evidence/latency_output_macbook.txt`.
 
 ## Limitations
 

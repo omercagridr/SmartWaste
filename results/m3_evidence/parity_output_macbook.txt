@@ -1,0 +1,14 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.13, pytest-9.2.0, pluggy-1.7.0 -- /Users/omercagriduru/Desktop/SmartWaste/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/omercagriduru/Desktop/SmartWaste
+collecting ... collected 3 items
+
+tests/test_parity.py::test_reference_has_three_images PASSED
+tests/test_parity.py::test_same_class_order PASSED
+tests/test_parity.py::test_probabilities_match_notebook trashnet_glass1.jpg: largest difference 1.12e-08
+trashnet_metal1.jpg: largest difference 5.96e-07
+trashnet_paper1.jpg: largest difference 1.49e-07
+PASSED
+
+============================== 3 passed in 0.22s ===============================

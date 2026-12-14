@@ -1,0 +1,5 @@
+Machine: macOS-27.2.1-arm64-arm-64bit-Mach-O | CPU: arm
+Python 3.13.13 | torch 2.14.1 | threads 5
+Model load time: 0.15 s
+Image: tests/unseen_images/trashnet_glass1.jpg -> Glass (0.969)
+Single prediction over 30 runs (after 5 warm-up): median 9.2 ms, mean 9.3 ms, min 9.1 ms, max 10.2 ms

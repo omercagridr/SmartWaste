@@ -1,0 +1,12 @@
+Development container (Linux, Intel Xeon @ 2.30GHz, 4 threads, Python 3.13.18, torch 2.14.1), 13 Dec 2026
+
+Unseen TrashNet photos through src/inference.Predictor:
+trashnet_cardboard1.jpg -> Miscellaneous Trash 0.424 | top3: Miscellaneous Trash 0.424, Glass 0.351, Textile Trash 0.088
+trashnet_glass1.jpg -> Glass 0.969 | top3: Glass 0.969, Cardboard 0.023, Metal 0.004
+trashnet_metal1.jpg -> Metal 0.548 | top3: Metal 0.548, Glass 0.442, Plastic 0.006
+trashnet_paper1.jpg -> Cardboard 0.913 | top3: Cardboard 0.913, Paper 0.072, Miscellaneous Trash 0.010
+trashnet_plastic1.jpg -> Cardboard 0.583 | top3: Cardboard 0.583, Glass 0.310, Miscellaneous Trash 0.044
+
+scripts/measure_latency.py tests/unseen_images/trashnet_glass1.jpg:
+Model load time: 0.12 s
+Single prediction over 30 runs (after 5 warm-up): median 15.6 ms, mean 16.2 ms, min 14.8 ms, max 25.7 ms
