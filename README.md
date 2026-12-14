@@ -21,7 +21,8 @@ The main validation errors (see `results/validation_confusion_matrix.png`): 13 p
 
 `results/` holds the comparison table, training histories, curves, confusion matrix and the split manifest (which image is in which split) from this run.
 
-Training notebook: `notebook/SmartWaste_training.ipynb` — [Colab link](https://colab.research.google.com/drive/1MJe63NM4YqrSjCb2ANgq8f0zioWND9-d?usp=sharing)
+Training notebook: `notebook/SmartWaste_training.ipynb` — Colab link: *TODO*
+Parity notebook: `notebook/parity_reference.ipynb` — [Colab link](https://colab.research.google.com/drive/1MJe63NM4YqrSjCb2ANgq8f0zioWND9-d?usp=sharing)
 
 ## Project structure
 
