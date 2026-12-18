@@ -135,6 +135,22 @@ MacBook Pro, Apple M5 Pro, macOS 27.2.1, Python 3.13.13, torch 2.14.1 (5 threads
 - The reported numbers are validation results; the final test evaluation comes later.
 - It does not know local recycling rules.
 
+## Roadmap
+
+Milestone 4 (final submission, due 8 January 2027):
+
+- [ ] Evaluate the final model once on the held-out test set (714 images) and report accuracy, macro-F1 and the confusion matrix
+- [ ] Repeat training with several random seeds and report mean ± standard deviation
+- [ ] Ablation study (for example augmentation on/off, frozen vs. partial fine-tuning)
+- [ ] Error analysis of misclassified images
+- [ ] Critical related-work review and comparison with published RealWaste results
+- [ ] Final report in the IEEE conference template (at most 10 pages), with GitHub, Colab and video links under the author line
+- [ ] 10–15 minute demo video (unlisted YouTube link)
+
+Future work, after the course:
+
+- [ ] Mobile app: classify waste live from the phone camera, running the model on the device (for example exported to TorchScript/ExecuTorch or Core ML)
+
 ## Credits and AI use
 
 - ResNet-18 architecture and ImageNet weights: torchvision (BSD-3-Clause). RealWaste dataset: Single et al., 2023, UCI, CC BY 4.0.
