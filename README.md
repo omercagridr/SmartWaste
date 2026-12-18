@@ -145,11 +145,8 @@ Milestone 4 (final submission, due 8 January 2027):
 - [ ] Error analysis of misclassified images
 - [ ] Critical related-work review and comparison with published RealWaste results
 - [ ] Final report in the IEEE conference template (at most 10 pages), with GitHub, Colab and video links under the author line
-- [ ] 10–15 minute demo video (unlisted YouTube link)
-
-Future work, after the course:
-
 - [ ] Mobile app: classify waste live from the phone camera, running the model on the device (for example exported to TorchScript/ExecuTorch or Core ML)
+- [ ] 10–15 minute demo video (unlisted YouTube link)
 
 ## Credits and AI use
 
