@@ -35,6 +35,8 @@ templates/, static/     the web page
 model/                  config.json, classes.json, resnet18_partial.pth
 tests/                  smoke, invalid input and parity tests
 scripts/measure_latency.py   CPU timing for one prediction
+scripts/export_coreml.py     converts the trained weights for the iPhone app
+ios/                    iPhone app (SwiftUI + Core ML), see "iPhone app"
 notebook/               training notebook and parity_reference.ipynb
 results/                metrics, curves, confusion matrix, split manifest
 docs/screenshots/       interface screenshots used in the Milestone 3 document
@@ -126,6 +128,25 @@ Development container (Linux, 4-thread Intel Xeon @ 2.30 GHz, Python 3.13, torch
 
 MacBook Pro, Apple M5 Pro, macOS 27.2.1, Python 3.13.13, torch 2.14.1 (5 threads), same photo: model load 0.15 s, **median 9.2 ms** per prediction (mean 9.3, min 9.1, max 10.2 ms). Output: `results/m3_evidence/latency_output_macbook.txt`.
 
+## iPhone app
+
+`ios/` is an iPhone version of the same classifier. It shows the live camera and updates the prediction about eight times per second. The model runs on the phone with Core ML: no server, no internet, and no image leaves the device. It is an addition to the Flask app, which stays the main application.
+
+**Run it** (needs a Mac with Xcode and an iPhone with iOS 17 or newer):
+
+1. Open `ios/SmartWaste.xcodeproj` in Xcode.
+2. Select the SmartWaste target, *Signing & Capabilities*, and choose your team. A free Apple Account works; the app then has to be installed again after 7 days. If Xcode says the bundle identifier is taken, change it.
+3. Connect the iPhone, select it at the top of the window and press Run (Cmd+R). The first time, iOS asks you to turn on Developer Mode and to trust the developer.
+4. Tests: Product > Test (Cmd+U). They also run in the simulator, which has no camera but can classify a chosen photo.
+
+**How it works:** camera frame → centre square (the area shown on screen) → resize to 224×224 → Core ML model → average over the last frames → top 3 classes.
+
+- `scripts/export_coreml.py` converts `resnet18_partial.pth`. There is no retraining. Normalisation and softmax are inside the converted model, and the class names and image size are stored in it. The converted model is in the repository, so this script is only needed again if the weights change (`scripts/requirements-coreml.txt`, separate environment).
+- `ImageResizer.swift` repeats Pillow's bilinear resize, because the iOS resizers give different pixels from the training notebook.
+- The live camera shows a running average so the label does not flicker. A chosen photo shows the raw model output.
+
+**It classifies, it does not detect objects.** ResNet-18 gives one label for the whole square. It cannot draw boxes or name several items at once, and it always chooses one of the nine classes, even when no waste is visible.
+
 ## Limitations
 
 - One label per photo: it does not detect or separate several objects in one image.
@@ -145,7 +166,7 @@ Milestone 4 (final submission, due 8 January 2027):
 - [ ] Error analysis of misclassified images
 - [ ] Critical related-work review and comparison with published RealWaste results
 - [ ] Final report in the IEEE conference template (at most 10 pages), with GitHub, Colab and video links under the author line
-- [ ] Mobile app: classify waste live from the phone camera, running the model on the device (for example exported to TorchScript/ExecuTorch or Core ML)
+- [ ] Mobile app: classify waste live from the phone camera, running the model on the device (code in `ios/`; still to be built and tested on the iPhone)
 - [ ] 10–15 minute demo video (unlisted YouTube link)
 
 ## Credits and AI use
@@ -153,4 +174,4 @@ Milestone 4 (final submission, due 8 January 2027):
 - ResNet-18 architecture and ImageNet weights: torchvision (BSD-3-Clause). RealWaste dataset: Single et al., 2023, UCI, CC BY 4.0.
 - Unseen test photos: TrashNet (G. Thung and M. Yang, 2016), MIT licence.
 - Flask upload handling follows the Flask documentation (file uploads pattern).
-- Generative AI: ChatGPT helped with the Milestone 2 notebook, and Claude (Anthropic) helped write the Milestone 3 app structure, tests and this README. I reviewed, ran and tested the code myself; all reported results come from my own runs.
+- Generative AI: ChatGPT helped with the Milestone 2 notebook, and Claude (Anthropic) helped write the Milestone 3 app structure, tests and this README, and the Milestone 4 iPhone app and Core ML export. I reviewed, ran and tested the code myself; all reported results come from my own runs.

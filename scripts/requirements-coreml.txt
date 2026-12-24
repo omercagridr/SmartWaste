@@ -1,0 +1,9 @@
+# Only needed to re-create ios/SmartWaste/Model/SmartWaste.mlpackage.
+# Use a separate Python 3.12 environment: coremltools 9.0 supports
+# torch up to 2.7, while the Flask app uses the newer torch from requirements.txt.
+# The weights are a plain state_dict, so they load the same in both versions.
+coremltools==9.0
+torch==2.7.1
+torchvision==0.22.1
+numpy==2.2.6
+pillow==13.0.0
