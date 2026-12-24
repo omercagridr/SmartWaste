@@ -14,7 +14,31 @@ import Vision
 enum ObjectFinder {
     /// Boxes from large to small. Empty when nothing stands out, for example
     /// when one item fills the whole square.
+    ///
+    /// Vision often returns only the object that stands out most. When it finds
+    /// exactly one, the areas beside it are searched once more.
     static func boxes(in image: RGBImage) throws -> [CGRect] {
+        var found = try search(image)
+        guard found.count == 1, let main = found.first else { return found }
+        for area in MaskBoxes.areas(beside: main) {
+            let left = Int(area.minX * Double(image.width))
+            let top = Int(area.minY * Double(image.height))
+            let width = min(Int(area.width * Double(image.width)), image.width - left)
+            let height = min(Int(area.height * Double(image.height)), image.height - top)
+            let part = ObjectCrop.cut(image, left: left, top: top, width: width, height: height)
+            for box in try search(part) {
+                let whole = CGRect(x: area.minX + box.minX * area.width, y: area.minY + box.minY * area.height,
+                                   width: box.width * area.width, height: box.height * area.height)
+                if whole.width * whole.height >= MaskBoxes.minimumArea, !MaskBoxes.looksLikeFurniture(whole),
+                   !found.contains(where: { ObjectTracker.overlap($0, whole) > 0.3 }) {
+                    found.append(whole)
+                }
+            }
+        }
+        return Array(found.prefix(MaskBoxes.maximumObjects))
+    }
+
+    private static func search(_ image: RGBImage) throws -> [CGRect] {
         guard let picture = cgImage(from: image) else { return [] }
         let request = VNGenerateForegroundInstanceMaskRequest()
         try VNImageRequestHandler(cgImage: picture).perform([request])

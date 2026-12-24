@@ -42,13 +42,32 @@ enum MaskBoxes {
             .sorted { $0.width * $0.height > $1.width * $1.height }
             .prefix(maximumObjects))
     }
+
+    /// The two largest areas beside a found object, where Vision looks again.
+    static func areas(beside box: CGRect) -> [CGRect] {
+        let sides = [CGRect(x: 0, y: 0, width: box.minX, height: 1),
+                     CGRect(x: box.maxX, y: 0, width: 1 - box.maxX, height: 1),
+                     CGRect(x: 0, y: 0, width: 1, height: box.minY),
+                     CGRect(x: 0, y: box.maxY, width: 1, height: 1 - box.maxY)]
+        return Array(sides.filter { min($0.width, $0.height) >= 0.25 }
+            .sorted { $0.width * $0.height > $1.width * $1.height }
+            .prefix(2))
+    }
+
+    /// Tables and cupboards usually run out of the picture on two sides or more.
+    static func looksLikeFurniture(_ box: CGRect) -> Bool {
+        let edge = 0.01
+        return [box.minX < edge, box.minY < edge, box.maxX > 1 - edge, box.maxY > 1 - edge]
+            .filter { $0 }.count >= 2
+    }
 }
 
 enum ObjectCrop {
-    /// Side of the cut-out compared with the longer side of the object. The
-    /// training photos show the object with a lot of background. A tight cut-out
-    /// (1.2) lowered the first model's accuracy on the 713 validation photos from 82.3% to 79.8%.
-    static let margin = 1.9
+    /// Side of the cut-out compared with the longer side of the object. With the
+    /// retrained model, 1.2 and 1.9 are almost equal on the 713 RealWaste validation
+    /// photos (88.4% and 88.8%), but around a tall bottle in a room 1.9 takes in
+    /// most of the scene, and the model then names the background.
+    static let margin = 1.2
 
     /// The square of pixels around a box that the classifier gets. It is a
     /// square so the object is not stretched, and it always stays inside the image.
@@ -60,13 +79,17 @@ enum ObjectCrop {
         let left = min(max(0, Int(box.midX * width) - side / 2), image.width - side)
         let top = min(max(0, Int(box.midY * height) - side / 2), image.height - side)
 
+        return cut(image, left: left, top: top, width: side, height: side)
+    }
+
+    static func cut(_ image: RGBImage, left: Int, top: Int, width: Int, height: Int) -> RGBImage {
         var pixels: [UInt8] = []
-        pixels.reserveCapacity(side * side * 3)
-        for y in top..<(top + side) {
+        pixels.reserveCapacity(width * height * 3)
+        for y in top..<(top + height) {
             let start = (y * image.width + left) * 3
-            pixels += image.pixels[start..<(start + side * 3)]
+            pixels += image.pixels[start..<(start + width * 3)]
         }
-        return RGBImage(width: side, height: side, pixels: pixels)
+        return RGBImage(width: width, height: height, pixels: pixels)
     }
 }
 

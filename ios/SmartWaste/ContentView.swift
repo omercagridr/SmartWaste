@@ -154,6 +154,7 @@ private struct ObjectFrames: View {
             ForEach(objects) { object in
                 let width = object.box.width * area.size.width
                 let height = object.box.height * area.size.height
+                let labelFitsAbove = object.box.minY * area.size.height > 30
                 RoundedRectangle(cornerRadius: 8)
                     .stroke(frameColor(object), lineWidth: 3)
                     .overlay(alignment: .topLeading) {
@@ -164,7 +165,10 @@ private struct ObjectFrames: View {
                             .padding(.vertical, 3)
                             .background(frameColor(object), in: RoundedRectangle(cornerRadius: 6))
                             .fixedSize()
-                            .padding(4)
+                            .padding(labelFitsAbove ? 0 : 4)
+                            .transaction { $0.animation = nil }   // no blending of old and new text
+                            // Above the frame when there is room, so the label does not hide the object.
+                            .alignmentGuide(.top) { labelFitsAbove ? $0[.bottom] + 4 : $0[.top] }
                     }
                     .frame(width: width, height: height)
                     .position(x: object.box.midX * area.size.width, y: object.box.midY * area.size.height)
