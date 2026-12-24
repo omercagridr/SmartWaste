@@ -50,6 +50,7 @@ Mean ± sample standard deviation over seeds 42, 43 and 44, on photos that were 
 The model in the app (D, seed 42) has an accuracy of 0.888 (95% bootstrap interval 0.866 to 0.912) and macro-F1 of 0.891 on RealWaste, and 0.911 (0.881 to 0.939) and 0.908 on TrashNet. The most common RealWaste errors are plastic called metal (10), glass called plastic (9) and paper called cardboard (6). Of the 80 RealWaste errors, 20 have a confidence of 95% or more, and the 50% limit on the web page flags only 7. The model was not changed after this evaluation. Tables and figures: `results/final_test/`.
 
 Retraining notebook (current model): `notebook/SmartWaste_retraining.ipynb` (outputs retained) — [Colab link](https://colab.research.google.com/drive/1HgoZDVCo-2wZm0euhOmt3_csBa-KasD1?usp=sharing)
+Final test notebook: `notebook/SmartWaste_final_test.ipynb` (outputs retained) — [Colab link](https://colab.research.google.com/drive/1kUmZ3x9mKXMjUoVELzXu_x_ZR-EeXtRD?usp=sharing)
 Training notebook (first model): `notebook/SmartWaste_training.ipynb` (outputs retained) — [Colab link](https://colab.research.google.com/drive/1Xq6ne3CHeYQFku-VsRmTMOTVdXaqlQAy?usp=sharing)
 Parity notebook: `notebook/parity_reference.ipynb` (current model, outputs retained) — [Colab link](https://colab.research.google.com/drive/1iny_RXeItt4tUYijVcndFEpqFP3AAeti?usp=sharing)
 
