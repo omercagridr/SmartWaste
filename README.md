@@ -56,7 +56,7 @@ scripts/export_coreml.py     converts the trained weights for the iPhone app
 ios/                    iPhone app (SwiftUI + Core ML), see "iPhone app"
 notebook/               training notebook and parity_reference.ipynb
 results/                metrics, curves, confusion matrix, split manifest
-docs/screenshots/       interface screenshots used in the Milestone 3 document
+docs/screenshots/       interface screenshots (`fig*`: Milestone 3, first model; `m4_*`: current model)
 ```
 
 How a request flows: browser → `POST /predict` in `app.py` (checks the file) → `Predictor.predict()` in `src/inference.py` → `src/preprocessing.py` (EXIF rotation, RGB, resize 224×224, ImageNet normalisation) → ResNet-18 in `src/model.py` → softmax → page shows the top class, confidence and top-3 scores.
@@ -101,11 +101,9 @@ python -m pytest -v
 - `tests/test_invalid_inputs.py` — no file, empty file, `.txt` file, a corrupt file named `.jpg`, a file over 10 MB. Each gets a message and status 400/413, never a crash.
 - `tests/test_parity.py` — compares the app with the notebook (see below). Skipped until the reference file exists.
 
-On the MacBook: `12 passed, 3 skipped in 0.73s` before the parity reference was added (full output in `results/m3_evidence/pytest_output_macbook.txt`), and the 3 parity tests then passed separately. `tests/parity_images/parity_reference.json` is now in the repository, so a fresh clone runs all 15 tests.
+On the MacBook, with the current model: `15 passed in 0.27s`.
 
 ### Parity with the notebook
-
-**The results in this section are from the first model. The check has to be repeated on Colab for `resnet18_v2.pth`; until then `parity_reference.json` is missing and the 3 parity tests are skipped.**
 
 1. Open `notebook/parity_reference.ipynb` in Colab, upload the three model files and the three photos in `tests/parity_images/`, run all cells.
 2. Put the downloaded `parity_reference.json` in `tests/parity_images/`.
@@ -115,11 +113,11 @@ Notebook on Colab (CPU runtime, torch 2.14.1+cpu) against the app's `src/` code 
 
 | Photo | Notebook top class | App top class | Largest difference over 9 classes |
 |---|---|---|---:|
-| `trashnet_glass1.jpg` | Glass 0.9686 | Glass 0.969 | 1.12e-08 |
-| `trashnet_metal1.jpg` | Metal 0.5477 | Metal 0.548 | 5.96e-07 |
-| `trashnet_paper1.jpg` | Cardboard 0.9134 | Cardboard 0.913 | 1.49e-07 |
+| `trashnet_glass1.jpg` | Glass 0.9980 | Glass 0.998 | 1.14e-08 |
+| `trashnet_metal1.jpg` | Metal 0.9999 | Metal 1.000 | 7.13e-10 |
+| `trashnet_paper1.jpg` | Paper 0.9958 | Paper 0.996 | 1.72e-08 |
 
-All differences are at least three orders of magnitude below the 0.001 tolerance. Outputs: `results/m3_evidence/parity_colab_output.txt` and `parity_output_macbook.txt`.
+All differences are far below the 0.001 tolerance. Output: `results/m4_evidence/parity_and_latency_v2.txt`. The outputs for the first model are in `results/m3_evidence/`.
 
 ### Unseen photos (not from RealWaste)
 
@@ -143,9 +141,9 @@ python scripts/measure_latency.py path/to/photo.jpg
 
 Reports the median of 30 predictions after 5 warm-up runs (preprocessing + forward pass).
 
-Development container (Linux, 4-thread Intel Xeon @ 2.30 GHz, Python 3.13, torch 2.14.1), `trashnet_glass1.jpg`: model load 0.12 s, median 15.6 ms per prediction (min 14.8, max 25.7 ms).
+Development container, first model (Linux, 4-thread Intel Xeon @ 2.30 GHz, Python 3.13, torch 2.14.1), `trashnet_glass1.jpg`: model load 0.12 s, median 15.6 ms per prediction (min 14.8, max 25.7 ms).
 
-MacBook Pro, Apple M5 Pro, macOS 27.2.1, Python 3.13.13, torch 2.14.1 (5 threads), same photo: model load 0.15 s, **median 9.2 ms** per prediction (mean 9.3, min 9.1, max 10.2 ms). Output: `results/m3_evidence/latency_output_macbook.txt`.
+MacBook Pro, Apple M5 Pro, macOS 27.2.1, Python 3.13.13, torch 2.14.1 (5 threads), same photo, current model: model load 0.10 s, **median 6.8 ms** per prediction (mean 6.8, min 6.7, max 7.4 ms). The first model, which has the same architecture, took a median of 9.2 ms on 14 December.
 
 ## iPhone app
 
@@ -162,8 +160,8 @@ MacBook Pro, Apple M5 Pro, macOS 27.2.1, Python 3.13.13, torch 2.14.1 (5 threads
 
 - `scripts/export_coreml.py` converts `resnet18_v2.pth`. There is no retraining. Normalisation and softmax are inside the converted model, and the class names and image size are stored in it. The converted model is in the repository, so this script is only needed again if the weights change (`scripts/requirements-coreml.txt`, separate environment).
 - `ImageResizer.swift` repeats Pillow's bilinear resize, because the iOS resizers give different pixels from the training notebook.
-- Parity (measured with the first model, to be repeated): the converted model matches the notebook when it gets the same pixels (`tests/parity_images/*.png`, the JPEG photos as decoded by Pillow; tolerance 0.001). iOS decodes JPEG files slightly differently from Pillow, so a chosen JPEG photo can differ more: up to 0.0071 on an iPhone 14 Pro Max (iOS 26.6, metal photo) and up to 0.0113 in the simulator (iOS 27.3, paper photo). The top class was the same for all three photos.
-- Speed on the iPhone 14 Pro Max: mean 15 ms per prediction in the first test run and 12 ms in the second (resize + model, 10 runs each, same photo). With object boxes, one frame takes a median of 92 ms with one object (including the second search) and 81 ms with three (20 runs on still pictures).
+- Parity: the converted model matches the Colab notebook when it gets the same pixels (`tests/parity_images/*.png`, the JPEG photos as decoded by Pillow; largest difference 2.3e-08 on an iPhone 14 Pro Max, tolerance 0.001). iOS decodes JPEG files slightly differently from Pillow, so a chosen JPEG photo can differ more: up to 0.0002 on the phone and 0.0005 in the simulator, with the same top class. With the first model the difference reached 0.0113.
+- Speed on the iPhone 14 Pro Max: mean 12 ms for resize + model (10 runs, same photo). A live frame takes a median of 84 ms with one object (including the second search) and 70 ms with three (20 runs on still pictures).
 - The cut-out is 1.2 times the longer side of the object. On the 713 RealWaste validation photos this gives 88.4% accuracy and a wider one (1.9) 88.8%, but glass recall drops from 0.83 to 0.77. The tight one was chosen because in a cluttered room the wide cut-out around a tall bottle contained most of the scene, and the app called a plastic bottle "Cardboard".
 - When Vision finds exactly one object, the app looks once more in the areas beside it, so that a less prominent second item also gets a frame. This was tuned on one phone picture.
 - All 12 app tests pass on the phone. In the simulator 10 pass and the 2 box tests are skipped, because they need a real phone. Output in `results/m4_evidence/`.
@@ -186,7 +184,7 @@ Milestone 4 (final submission, due 8 January 2027):
 
 - [ ] Evaluate the final model once on the held-out test set (714 images) and report accuracy, macro-F1 and the confusion matrix
 - [ ] Repeat training with several random seeds and report mean ± standard deviation
-- [ ] Ablation study (for example augmentation on/off, frozen vs. partial fine-tuning)
+- [x] Ablation study: longer training, stronger augmentation, added TrashNet photos (four runs, one seed, validation data only)
 - [ ] Error analysis of misclassified images
 - [ ] Critical related-work review and comparison with published RealWaste results
 - [ ] Final report in the IEEE conference template (at most 10 pages), with GitHub, Colab and video links under the author line

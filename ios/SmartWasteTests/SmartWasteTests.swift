@@ -47,9 +47,9 @@ final class SmartWasteTests: XCTestCase {
     }
 
     /// iOS decodes JPEG files slightly differently from Pillow, so the numbers
-    /// differ by up to about 0.011 (paper photo, simulator, iOS 27.3). This test
-    /// prints the differences and only requires the same top class. The live
-    /// camera does not use JPEG.
+    /// differ a little: up to 0.0005 with the current model (paper photo, simulator)
+    /// and up to 0.011 with the first one. This test prints the differences and
+    /// only requires the same top class. The live camera does not use JPEG.
     func testJPEGPhotosGiveSameTopClass() throws {
         for result in try compare(fileType: ".jpg") {
             XCTAssertTrue(result.sameTopClass, result.name)
