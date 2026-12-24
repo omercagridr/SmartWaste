@@ -19,20 +19,40 @@ final class SmartWasteTests: XCTestCase {
         return try Data(contentsOf: url)
     }
 
-    func testProbabilitiesMatchNotebook() throws {
+    /// Largest difference from the notebook for every reference photo, and
+    /// whether the top class is the same.
+    private func compare(fileType: String) throws -> [(name: String, worst: Double, sameTopClass: Bool)] {
         let reference = try JSONDecoder().decode(Reference.self, from: file("parity_reference.json"))
         let classifier = try WasteClassifier()
         XCTAssertEqual(classifier.classes, reference.classes)
         XCTAssertGreaterThanOrEqual(reference.images.count, 3)
 
-        for (name, expected) in reference.images {
+        return try reference.images.map { jpgName, expected in
+            let name = jpgName.replacingOccurrences(of: ".jpg", with: fileType)
             let photo = try ImageInput.photo(from: file(name))
             let actual = try classifier.probabilities(for: photo.pixels)
             let worst = zip(actual, expected).map { abs($0 - $1) }.max() ?? 1
             print("PARITY \(name): largest difference \(worst)")
-            // Two to three decimal places, as in the brief. iOS and Pillow
-            // decode JPEG files slightly differently, so it is not exactly 0.
-            XCTAssertLessThan(worst, 0.01, name)
+            return (name, worst, actual.firstIndex(of: actual.max()!) == expected.firstIndex(of: expected.max()!))
+        }
+    }
+
+    /// The PNG files hold the pixels that Pillow decoded from the JPEG photos.
+    /// With the same pixels, the app must match the notebook as closely as the
+    /// Flask app does (same tolerance as tests/test_parity.py).
+    func testProbabilitiesMatchNotebook() throws {
+        for result in try compare(fileType: ".png") {
+            XCTAssertLessThan(result.worst, 1e-3, result.name)
+        }
+    }
+
+    /// iOS decodes JPEG files slightly differently from Pillow, so the numbers
+    /// differ by up to about 0.011 (paper photo, simulator, iOS 27.3). This test
+    /// prints the differences and only requires the same top class. The live
+    /// camera does not use JPEG.
+    func testJPEGPhotosGiveSameTopClass() throws {
+        for result in try compare(fileType: ".jpg") {
+            XCTAssertTrue(result.sameTopClass, result.name)
         }
     }
 

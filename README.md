@@ -143,6 +143,7 @@ MacBook Pro, Apple M5 Pro, macOS 27.2.1, Python 3.13.13, torch 2.14.1 (5 threads
 
 - `scripts/export_coreml.py` converts `resnet18_partial.pth`. There is no retraining. Normalisation and softmax are inside the converted model, and the class names and image size are stored in it. The converted model is in the repository, so this script is only needed again if the weights change (`scripts/requirements-coreml.txt`, separate environment).
 - `ImageResizer.swift` repeats Pillow's bilinear resize, because the iOS resizers give different pixels from the training notebook.
+- Parity: the converted model matches the notebook when it gets the same pixels (`tests/parity_images/*.png`, the JPEG photos as decoded by Pillow; tolerance 0.001). iOS decodes JPEG files slightly differently from Pillow, so a chosen JPEG photo can differ more: in the simulator (iOS 27.3) the largest difference was 0.0025 for the glass, 0.0035 for the metal and 0.0113 for the paper photo, with the same top class each time.
 - The live camera shows a running average so the label does not flicker. A chosen photo shows the raw model output.
 
 **It classifies, it does not detect objects.** ResNet-18 gives one label for the whole square. It cannot draw boxes or name several items at once, and it always chooses one of the nine classes, even when no waste is visible.
