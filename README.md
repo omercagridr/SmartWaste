@@ -130,7 +130,7 @@ MacBook Pro, Apple M5 Pro, macOS 27.2.1, Python 3.13.13, torch 2.14.1 (5 threads
 
 ## iPhone app
 
-`ios/` is an iPhone version of the same classifier. It shows the live camera and updates the prediction about eight times per second. The model runs on the phone with Core ML: no server, no internet, and no image leaves the device. It is an addition to the Flask app, which stays the main application.
+`ios/` is an iPhone version of the same classifier. It shows the live camera, draws a frame around the objects it finds, and updates the predictions up to about eight times per second. The model runs on the phone with Core ML: no server, no internet, and no image leaves the device. It is an addition to the Flask app, which stays the main application.
 
 **Run it** (needs a Mac with Xcode and an iPhone with iOS 17 or newer):
 
@@ -139,19 +139,20 @@ MacBook Pro, Apple M5 Pro, macOS 27.2.1, Python 3.13.13, torch 2.14.1 (5 threads
 3. Connect the iPhone, select it at the top of the window and press Run (Cmd+R). The first time, iOS asks you to turn on Developer Mode and to trust the developer.
 4. Tests: Product > Test (Cmd+U). They also run in the simulator, which has no camera but can classify a chosen photo.
 
-**How it works:** camera frame → centre square (the area shown on screen) → resize to 224×224 → Core ML model → average over the last frames → top 3 classes.
+**How it works:** camera frame → centre square (the area shown on screen) → Apple's Vision framework finds up to four foreground objects → a square cut-out around each object → resize to 224×224 → Core ML model → average over the last frames → frame and label on the picture, top 3 classes below. Without an object, the whole square is classified and no frame is drawn. A chosen photo is always classified as a whole.
 
 - `scripts/export_coreml.py` converts `resnet18_partial.pth`. There is no retraining. Normalisation and softmax are inside the converted model, and the class names and image size are stored in it. The converted model is in the repository, so this script is only needed again if the weights change (`scripts/requirements-coreml.txt`, separate environment).
 - `ImageResizer.swift` repeats Pillow's bilinear resize, because the iOS resizers give different pixels from the training notebook.
 - Parity: the converted model matches the notebook when it gets the same pixels (`tests/parity_images/*.png`, the JPEG photos as decoded by Pillow; tolerance 0.001). iOS decodes JPEG files slightly differently from Pillow, so a chosen JPEG photo can differ more: up to 0.0071 on an iPhone 14 Pro Max (iOS 26.6, metal photo) and up to 0.0113 in the simulator (iOS 27.3, paper photo). The top class was the same for all three photos.
-- Speed on the iPhone 14 Pro Max: mean 15 ms per prediction (resize + model, 10 runs, same photo). All 6 app tests pass on the phone and in the simulator; output in `results/m4_evidence/`.
+- Speed on the iPhone 14 Pro Max: mean 15 ms per prediction in the first test run and 12 ms in the second (resize + model, 10 runs each, same photo). With object boxes, one frame takes a median of 47 ms with one object and 82 ms with three (20 runs on still pictures).
+- All 11 app tests pass on the phone. In the simulator 9 pass and the 2 box tests are skipped, because they need a real phone. Output in `results/m4_evidence/`.
 - The live camera shows a running average so the label does not flicker. A chosen photo shows the raw model output.
 
-**It classifies, it does not detect objects.** ResNet-18 gives one label for the whole square. It cannot draw boxes or name several items at once, and it always chooses one of the nine classes, even when no waste is visible.
+**The boxes do not come from the trained model.** ResNet-18 only learned class names. The boxes come from Apple's `VNGenerateForegroundInstanceMaskRequest`, which was not trained in this project and finds any foreground object, not only waste. ResNet-18 then names each cut-out and always chooses one of the nine classes, even for something that is not waste. No detection accuracy has been measured. The simulator does not support the boxes.
 
 ## Limitations
 
-- One label per photo: it does not detect or separate several objects in one image.
+- One label per photo: the model does not detect or separate several objects in one image. Only the iPhone app's live camera frames objects, using Apple's Vision framework.
 - Trained on RealWaste photos from one Australian landfill site, so lighting, backgrounds and object types differ from home photos. On five TrashNet photos (white background) only two were correct, well below the validation score.
 - Glass and plastic are often confused, and Miscellaneous Trash is the weakest class (validation F1 about 0.68).
 - The confidence is a softmax score, not a calibrated probability. Scores under 50% are flagged on the page.

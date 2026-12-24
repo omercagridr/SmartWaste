@@ -18,6 +18,10 @@ final class LiveClassifier: NSObject, ObservableObject {
     // Changed only on the main thread, because the screen reads them.
     @Published private(set) var mode: Mode = .starting
     @Published private(set) var prediction: Prediction?
+    /// The framed objects in the live camera, the largest one first.
+    @Published private(set) var objects: [DetectedObject] = []
+    /// False when Vision cannot look for objects, for example in the simulator.
+    @Published private(set) var canFindObjects = true
     @Published var message: String?
 
     let session = AVCaptureSession()
@@ -29,6 +33,7 @@ final class LiveClassifier: NSObject, ObservableObject {
     private var cameraReady = false
     private var acceptsFrames = false
     private var smoother = ProbabilitySmoother()
+    private var tracker = ObjectTracker()
     private var lastFrameTime = 0.0
     /// About eight predictions per second: looks live without heating the phone.
     private let secondsBetweenPredictions = 0.12
@@ -60,6 +65,7 @@ final class LiveClassifier: NSObject, ObservableObject {
     func resume() {
         mode = .starting
         prediction = nil
+        objects = []
         start()
     }
 
@@ -71,9 +77,10 @@ final class LiveClassifier: NSObject, ObservableObject {
                 let photo = try ImageInput.photo(from: data)
                 self.acceptsFrames = false
                 self.session.stopRunning()
-                let result = try self.predict(photo.pixels, with: classifier, smooth: false)
+                let result = try self.predict(photo.pixels, with: classifier)
                 self.onMain {
                     self.mode = .photo(photo.preview)
+                    self.objects = []
                     self.prediction = result
                 }
             } catch {
@@ -98,6 +105,7 @@ final class LiveClassifier: NSObject, ObservableObject {
                 return
             }
             self.smoother.reset()
+            self.tracker.reset()
             self.acceptsFrames = true
             self.session.startRunning()
             self.onMain { self.mode = .live }
@@ -142,12 +150,36 @@ final class LiveClassifier: NSObject, ObservableObject {
         return true
     }
 
-    private func predict(_ image: RGBImage, with classifier: WasteClassifier, smooth: Bool) throws -> Prediction {
+    /// The raw model output for a whole photo, the same as in the Flask app.
+    private func predict(_ image: RGBImage, with classifier: WasteClassifier) throws -> Prediction {
         let start = CACurrentMediaTime()
-        var values = try classifier.probabilities(for: image)
-        let milliseconds = (CACurrentMediaTime() - start) * 1000
-        if smooth { values = smoother.add(values) }
-        return Prediction(classes: classifier.classes, probabilities: values, milliseconds: milliseconds)
+        let values = try classifier.probabilities(for: image)
+        return Prediction(classes: classifier.classes, probabilities: values,
+                          milliseconds: (CACurrentMediaTime() - start) * 1000)
+    }
+
+    /// Finds the objects in a camera frame and classifies each one. Without an
+    /// object, the whole square is classified and no frame is drawn.
+    private func predictLive(_ image: RGBImage, with classifier: WasteClassifier) throws
+        -> (prediction: Prediction, objects: [DetectedObject], canFindObjects: Bool) {
+        let start = CACurrentMediaTime()
+        // If Vision fails, the app still works like a plain classifier and says so.
+        let found = try? ObjectFinder.boxes(in: image)
+        let boxes = found ?? []
+        let objects = try tracker.update(boxes: boxes, classes: classifier.classes) { box in
+            try classifier.probabilities(for: ObjectCrop.square(around: box, in: image))
+        }
+        let probabilities: [Double]
+        if let main = objects.first {
+            smoother.reset()
+            let byLabel = Dictionary(uniqueKeysWithValues: main.prediction.scores.map { ($0.label, $0.probability) })
+            probabilities = classifier.classes.map { byLabel[$0] ?? 0 }
+        } else {
+            probabilities = smoother.add(try classifier.probabilities(for: image))
+        }
+        let prediction = Prediction(classes: classifier.classes, probabilities: probabilities,
+                                    milliseconds: (CACurrentMediaTime() - start) * 1000)
+        return (prediction, objects, found != nil)
     }
 
     private func onMain(_ work: @escaping () -> Void) {
@@ -164,9 +196,14 @@ extension LiveClassifier: AVCaptureVideoDataOutputSampleBufferDelegate {
               let image = ImageInput.centerSquare(of: buffer) else { return }
         lastFrameTime = now
         do {
-            let result = try predict(image, with: classifier, smooth: true)
+            let result = try predictLive(image, with: classifier)
             // Ignore a late result if the user has just paused.
-            onMain { if self.mode == .live { self.prediction = result } }
+            onMain {
+                guard self.mode == .live else { return }
+                self.prediction = result.prediction
+                self.objects = result.objects
+                self.canFindObjects = result.canFindObjects
+            }
         } catch {
             acceptsFrames = false
             onMain { self.mode = .failed(error.localizedDescription) }

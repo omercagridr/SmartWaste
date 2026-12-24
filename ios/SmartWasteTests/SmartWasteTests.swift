@@ -75,6 +75,95 @@ final class SmartWasteTests: XCTestCase {
         XCTAssertEqual(smoother.add([0, 1]), [0, 1])
     }
 
+    func testCropIsSquareAndStaysInsideTheImage() {
+        // Every pixel stores its own column and row, so the crop position can be checked.
+        var image = RGBImage(width: 100, height: 100, pixels: [])
+        for y in 0..<100 { for x in 0..<100 { image.pixels += [UInt8(x), UInt8(y), 0] } }
+
+        let middle = ObjectCrop.square(around: CGRect(x: 0.4, y: 0.3, width: 0.2, height: 0.4), in: image)
+        XCTAssertEqual([middle.width, middle.height], [48, 48])   // 40 pixels plus 10% on each side
+        XCTAssertEqual(Array(middle.pixels.prefix(2)), [26, 26])
+        XCTAssertEqual(middle.pixels.count, 48 * 48 * 3)
+
+        let corner = ObjectCrop.square(around: CGRect(x: 0.8, y: 0.8, width: 0.2, height: 0.2), in: image)
+        XCTAssertEqual(Array(corner.pixels.suffix(3)), [99, 99, 0])
+        let everything = ObjectCrop.square(around: CGRect(x: 0, y: 0, width: 1, height: 1), in: image)
+        XCTAssertEqual(everything, image)
+    }
+
+    func testMaskBoxesAreSortedAndIgnoreNoise() {
+        // 10 x 10 mask with two extra bytes per row: object 1 is 2 x 3, object 2
+        // is 5 x 4, and object 3 is a single pixel (1% of the square).
+        var mask = [UInt8](repeating: 0, count: 12 * 10)
+        for y in 0..<3 { for x in 1..<3 { mask[y * 12 + x] = 1 } }
+        for y in 5..<9 { for x in 4..<9 { mask[y * 12 + x] = 2 } }
+        mask[9 * 12] = 3
+        let boxes = mask.withUnsafeBytes { MaskBoxes.boxes(labels: $0, width: 10, height: 10, bytesPerRow: 12) }
+        XCTAssertEqual(boxes, [CGRect(x: 0.4, y: 0.5, width: 0.5, height: 0.4),
+                               CGRect(x: 0.1, y: 0, width: 0.2, height: 0.3)])
+    }
+
+    func testTrackerKeepsIdsAndForgetsLostObjects() {
+        var tracker = ObjectTracker()
+        let left = CGRect(x: 0.1, y: 0.1, width: 0.3, height: 0.3)
+        let right = CGRect(x: 0.6, y: 0.6, width: 0.3, height: 0.3)
+        func ids(_ boxes: [CGRect]) -> [Int] {
+            tracker.update(boxes: boxes, classes: ["a", "b"]) { _ in [0.9, 0.1] }.map(\.id)
+        }
+        XCTAssertEqual(ids([left, right]), [0, 1])
+        XCTAssertEqual(ids([right, left.offsetBy(dx: 0.02, dy: 0)]), [1, 0])
+        XCTAssertEqual(ids([right]), [1, 0])   // briefly lost: still shown
+        XCTAssertEqual(ids([right]), [1, 0])
+        XCTAssertEqual(ids([right]), [1])      // lost for longer: gone
+    }
+
+    func testObjectFinderFramesTheBottle() throws {
+        #if targetEnvironment(simulator)
+        throw XCTSkip("Vision's foreground mask needs a real iPhone")
+        #else
+        // The glass bottle covers roughly x 0.41...0.86 and y 0.41...0.83 of the photo.
+        let photo = try ImageInput.photo(from: file("trashnet_glass1.jpg"))
+        let boxes = try ObjectFinder.boxes(in: photo.pixels)
+        XCTAssertEqual(boxes.count, 1)
+        let bottle = CGRect(x: 0.41, y: 0.41, width: 0.45, height: 0.42)
+        XCTAssertGreaterThan(ObjectTracker.overlap(try XCTUnwrap(boxes.first), bottle), 0.8)
+        #endif
+    }
+
+    /// Time for a whole live frame: find the objects, then classify each one.
+    /// Uses one photo, and a 720 x 720 picture made of three photos.
+    func testLiveFrameSpeed() throws {
+        #if targetEnvironment(simulator)
+        throw XCTSkip("Vision's foreground mask needs a real iPhone")
+        #else
+        let classifier = try WasteClassifier()
+        let photos = try ["glass", "metal", "paper"].map {
+            ImageResizer.resize(try ImageInput.photo(from: file("trashnet_\($0)1.png")).pixels, to: 360)
+        }
+        var several = RGBImage(width: 720, height: 720, pixels: [UInt8](repeating: 215, count: 720 * 720 * 3))
+        for (photo, corner) in zip(photos, [(0, 0), (360, 0), (180, 360)]) {
+            for y in 0..<360 {
+                let target = ((corner.1 + y) * 720 + corner.0) * 3
+                several.pixels.replaceSubrange(target..<(target + 360 * 3), with: photo.pixels[(y * 360 * 3)..<((y + 1) * 360 * 3)])
+            }
+        }
+        for image in [ImageResizer.resize(photos[0], to: 720), several] {
+            var times: [Double] = []
+            var count = 0
+            for _ in 0..<21 {
+                let start = Date()
+                let boxes = try ObjectFinder.boxes(in: image)
+                for box in boxes { _ = try classifier.probabilities(for: ObjectCrop.square(around: box, in: image)) }
+                times.append(Date().timeIntervalSince(start) * 1000)
+                count = boxes.count
+            }
+            times.removeFirst()   // the first call is slower
+            print("LIVE FRAME with \(count) object(s): median \(times.sorted()[10]) ms, slowest \(times.max()!) ms")
+            XCTAssertGreaterThanOrEqual(count, 1)
+        }
+        #endif
+    }
+
     func testSpeed() throws {
         let classifier = try WasteClassifier()
         let photo = try ImageInput.photo(from: file("trashnet_glass1.jpg"))
