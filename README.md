@@ -1,6 +1,11 @@
 # SmartWaste — waste material classification
 
-SmartWaste is a small Flask web app that takes a photo of one waste item and predicts its main material (one of nine RealWaste categories), together with the model's confidence. It runs locally on a laptop CPU and does not need the internet once it is installed. It is an educational prototype for the MSc module *Deep Learning Applications* (CMP020L016), not a recycling guide.
+SmartWaste names the material of a waste item (one of nine RealWaste categories) and shows how confident the model is. One trained ResNet-18 runs in two applications:
+
+- **iPhone app (`ios/`):** classifies the live camera image on the phone and draws a frame around each object. See [iPhone app](#iphone-app).
+- **Web app (`app.py`, Flask):** classifies an uploaded photo on a laptop CPU.
+
+Both work without the internet once installed. This is an educational prototype for the MSc module *Deep Learning Applications* (CMP020L016), not a recycling guide.
 
 ## Model and data
 
@@ -160,7 +165,7 @@ MacBook Pro, Apple M5 Pro, macOS 27.2.1, Python 3.13.13, torch 2.14.1 (5 threads
 
 ## iPhone app
 
-`ios/` is an iPhone version of the same classifier. It shows the live camera, draws a frame around the objects it finds, and updates the predictions up to about eight times per second. The model runs on the phone with Core ML: no server, no internet, and no image leaves the device. It is an addition to the Flask app, which stays the main application.
+`ios/` is an iPhone version of the same classifier. It shows the live camera, draws a frame around the objects it finds, and updates the predictions up to about eight times per second. The model runs on the phone with Core ML: no server, no internet, and no image leaves the device.
 
 **Run it** (needs a Mac with Xcode and an iPhone with iOS 17 or newer):
 
