@@ -39,7 +39,7 @@ Validation results, one seed. The run with the highest mean macro-F1 of the two 
 
 Retraining notebook: `notebook/SmartWaste_retraining.ipynb` (outputs retained).
 Training notebook: `notebook/SmartWaste_training.ipynb` (outputs retained) — [Colab link](https://colab.research.google.com/drive/1Xq6ne3CHeYQFku-VsRmTMOTVdXaqlQAy?usp=sharing)
-Parity notebook: `notebook/parity_reference.ipynb` (current model, outputs retained). The [Colab copy](https://colab.research.google.com/drive/1MJe63NM4YqrSjCb2ANgq8f0zioWND9-d?usp=sharing) is still the one for the first model.
+Parity notebook: `notebook/parity_reference.ipynb` (current model, outputs retained) — [Colab link](https://colab.research.google.com/drive/1iny_RXeItt4tUYijVcndFEpqFP3AAeti?usp=sharing)
 
 ## Project structure
 
