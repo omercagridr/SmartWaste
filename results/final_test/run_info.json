@@ -1,0 +1,12 @@
+{
+  "test_used": true,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "device": "cuda",
+  "torch": "2.14.1+cu130",
+  "torchvision": "0.29.1+cu130",
+  "final_model_sha256": "7798fefdb780be294ee27c53cc22c0c6240a99df348c058c86f4bbd4f685cef5"
+}

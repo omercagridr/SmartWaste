@@ -7,7 +7,7 @@ SmartWaste is a small Flask web app that takes a photo of one waste item and pre
 - **Model in the app (`resnet18_v2.pth`):** ResNet-18 pretrained on ImageNet (torchvision) with a new 9-class layer. `layer3` and `layer4` (lr 5e-5) and `fc` (lr 5e-4) are fine-tuned for up to 15 epochs with AdamW and cross-entropy. BatchNorm statistics stay frozen.
 - **RealWaste:** [UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/908/realwaste), 4,752 photos, 9 classes, licence listed by UCI as CC BY 4.0. Group-aware 70/15/15 split (3,325 / 713 / 714), seed 42.
 - **TrashNet:** [garythung/trashnet](https://github.com/garythung/trashnet), MIT licence, 2,390 photos from the five classes that also exist in RealWaste. Split 1,672 / 357 / 361. Photos that look almost the same stay in the same part.
-- Neither dataset is in this repository; the notebooks download them. **Neither test set has been used for evaluation yet.** There are two exceptions on the TrashNet side: the five photos below are part of its test set, and 113 of the 750 photos that were used to check the first model (next section) later fell into it.
+- Neither dataset is in this repository; the notebooks download them. The RealWaste test photos were used once, for the final evaluation below. On the TrashNet side there are two exceptions: the five unseen photos below are part of its test set, and 113 of the 750 photos that were used to check the first model (next section) later fell into it. No retrained model was selected on them.
 
 ### First model and why it was replaced
 
@@ -35,7 +35,19 @@ Validation results, one seed. The run with the highest mean macro-F1 of the two 
 - In run D, 4 of 152 RealWaste and 2 of 68 TrashNet plastic photos were called glass (run A: 11 and 36).
 - TrashNet is now part of the training data, so its score no longer shows how the model does in a new setting. Photos from a phone are still an open test.
 
-`results/retraining/` holds the curves, confusion matrices, history and TrashNet split of these runs. The other files in `results/` belong to the first model.
+`results/retraining/` holds the curves, confusion matrices, history and TrashNet split of these runs. `results/final_test/` holds the final test. The files directly in `results/` belong to the first model.
+
+### Final test (`notebook/SmartWaste_final_test.ipynb`)
+
+Mean ± sample standard deviation over seeds 42, 43 and 44, on photos that were not used for training or model selection:
+
+| Configuration | RealWaste test (714) accuracy / macro-F1 | TrashNet test (361) accuracy / macro-F1 |
+|---|---:|---:|
+| Frozen backbone (baseline) | 0.734 ± 0.014 / 0.736 ± 0.011 | 0.457 ± 0.022 / 0.481 ± 0.031 |
+| A: original recipe | 0.800 ± 0.014 / 0.801 ± 0.012 | 0.468 ± 0.012 / 0.479 ± 0.023 |
+| **D: final recipe** | **0.882 ± 0.006 / 0.883 ± 0.007** | **0.925 ± 0.013 / 0.922 ± 0.013** |
+
+The model in the app (D, seed 42) has an accuracy of 0.888 (95% bootstrap interval 0.866 to 0.912) and macro-F1 of 0.891 on RealWaste, and 0.911 (0.881 to 0.939) and 0.908 on TrashNet. The most common RealWaste errors are plastic called metal (10), glass called plastic (9) and paper called cardboard (6). Of the 80 RealWaste errors, 20 have a confidence of 95% or more, and the 50% limit on the web page flags only 7. The model was not changed after this evaluation. Tables and figures: `results/final_test/`.
 
 Retraining notebook (current model): `notebook/SmartWaste_retraining.ipynb` (outputs retained) — [Colab link](https://colab.research.google.com/drive/1HgoZDVCo-2wZm0euhOmt3_csBa-KasD1?usp=sharing)
 Training notebook (first model): `notebook/SmartWaste_training.ipynb` (outputs retained) — [Colab link](https://colab.research.google.com/drive/1Xq6ne3CHeYQFku-VsRmTMOTVdXaqlQAy?usp=sharing)
@@ -174,17 +186,17 @@ MacBook Pro, Apple M5 Pro, macOS 27.2.1, Python 3.13.13, torch 2.14.1 (5 threads
 
 - One label per photo: the model does not detect or separate several objects in one image. Only the iPhone app's live camera frames objects, using Apple's Vision framework.
 - Trained on photos from one waste facility (RealWaste) and on single items with a white background (TrashNet). Home photos can look different from both.
-- Glass and plastic are still confused at times. In one live try, a glass perfume bottle was called Plastic (55%). Miscellaneous Trash has the lowest validation F1 (0.80).
+- Glass and plastic are still confused at times. In one live try, a glass perfume bottle was called Plastic (55%). Miscellaneous Trash has the lowest F1 (0.80 on validation, 0.83 on test).
 - The confidence is a softmax score, not a calibrated probability. Scores under 50% are flagged on the page (under 60% in the iPhone app).
-- The reported numbers are validation results; the final test evaluation comes later.
+- The test photos come from the same two sources as the training photos, so the test scores do not show how the model does in a new setting.
 - It does not know local recycling rules.
 
 ## Roadmap
 
 Milestone 4 (final submission, due 8 January 2027):
 
-- [ ] Evaluate the final model once on the held-out test set (714 images) and report accuracy, macro-F1 and the confusion matrix
-- [ ] Repeat training with several random seeds and report mean ± standard deviation
+- [x] Evaluate the final model once on the held-out test set (714 images) and report accuracy, macro-F1 and the confusion matrix
+- [x] Repeat training with several random seeds and report mean ± standard deviation
 - [x] Ablation study: longer training, stronger augmentation, added TrashNet photos (four runs, one seed, validation data only)
 - [ ] Error analysis of misclassified images
 - [ ] Critical related-work review and comparison with published RealWaste results
@@ -197,4 +209,4 @@ Milestone 4 (final submission, due 8 January 2027):
 - ResNet-18 architecture and ImageNet weights: torchvision (BSD-3-Clause). RealWaste dataset: Single et al., 2023, UCI, CC BY 4.0.
 - Unseen test photos: TrashNet (G. Thung and M. Yang, 2016), MIT licence.
 - Flask upload handling follows the Flask documentation (file uploads pattern).
-- Generative AI: ChatGPT helped with the Milestone 2 notebook, and Claude (Anthropic) helped write the Milestone 3 app structure, tests and this README, and the Milestone 4 iPhone app and Core ML export. I reviewed, ran and tested the code myself; all reported results come from my own runs.
+- Generative AI: ChatGPT helped with the Milestone 2 notebook, and Claude (Anthropic) helped write the Milestone 3 app structure, tests and this README, and the Milestone 4 notebooks (retraining, parity, final test), iPhone app and Core ML export. I reviewed, ran and tested the code myself; all reported results come from my own runs.
