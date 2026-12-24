@@ -39,7 +39,7 @@ Validation results, one seed. The run with the highest mean macro-F1 of the two 
 
 Retraining notebook: `notebook/SmartWaste_retraining.ipynb` (outputs retained).
 Training notebook: `notebook/SmartWaste_training.ipynb` (outputs retained) — [Colab link](https://colab.research.google.com/drive/1Xq6ne3CHeYQFku-VsRmTMOTVdXaqlQAy?usp=sharing)
-Parity notebook: `notebook/parity_reference.ipynb` — [Colab link](https://colab.research.google.com/drive/1MJe63NM4YqrSjCb2ANgq8f0zioWND9-d?usp=sharing)
+Parity notebook: `notebook/parity_reference.ipynb` (current model, outputs retained). The [Colab copy](https://colab.research.google.com/drive/1MJe63NM4YqrSjCb2ANgq8f0zioWND9-d?usp=sharing) is still the one for the first model.
 
 ## Project structure
 
@@ -189,7 +189,7 @@ Milestone 4 (final submission, due 8 January 2027):
 - [ ] Error analysis of misclassified images
 - [ ] Critical related-work review and comparison with published RealWaste results
 - [ ] Final report in the IEEE conference template (at most 10 pages), with GitHub, Colab and video links under the author line
-- [ ] Mobile app: classify waste live from the phone camera, running the model on the device (code in `ios/`; runs on the iPhone, live camera still to be tried on real items)
+- [x] Mobile app: classify waste live from the phone camera, running the model on the device (code in `ios/`)
 - [ ] 10–15 minute demo video (unlisted YouTube link)
 
 ## Credits and AI use
