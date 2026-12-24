@@ -116,14 +116,14 @@ struct ContentView: View {
     }
 
     @ViewBuilder private var result: some View {
-        if let prediction = live.prediction, let best = prediction.scores.first {
+        if let prediction = live.prediction {
             VStack(alignment: .leading, spacing: 10) {
-                Text(prediction.isUnsure ? "Not sure" : best.label).font(.title.bold())
+                Text(prediction.title).font(.title.bold())
                 if live.objects.count > 1 {
                     Text("Result for the largest object").font(.subheadline).foregroundStyle(.secondary)
                 }
                 if prediction.isUnsure {
-                    Text("Best guess: \(best.label). Move closer, use more light or a plain background.")
+                    Text("The model is not sure. Hold the phone still, move closer or use more light.")
                         .font(.subheadline)
                 }
                 ForEach(prediction.scores.prefix(3), id: \.label) { score in
@@ -185,8 +185,8 @@ private struct ObjectFrames: View {
 
 private extension DetectedObject {
     var label: String {
-        guard let best = prediction.scores.first else { return "" }
+        guard !prediction.isUnsure, let best = prediction.scores.first else { return prediction.title }
         let percent = best.probability.formatted(.percent.precision(.fractionLength(0)))
-        return "\(prediction.isUnsure ? "Not sure" : best.label) \(percent)"
+        return "\(prediction.title) \(percent)"
     }
 }

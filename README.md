@@ -164,7 +164,8 @@ MacBook Pro, Apple M5 Pro, macOS 27.2.1, Python 3.13.13, torch 2.14.1 (5 threads
 - Speed on the iPhone 14 Pro Max: mean 12 ms for resize + model (10 runs, same photo). A live frame takes a median of 84 ms with one object (including the second search) and 70 ms with three (20 runs on still pictures).
 - The cut-out is 1.2 times the longer side of the object. On the 713 RealWaste validation photos this gives 88.4% accuracy and a wider one (1.9) 88.8%, but glass recall drops from 0.83 to 0.77. The tight one was chosen because in a cluttered room the wide cut-out around a tall bottle contained most of the scene, and the app called a plastic bottle "Cardboard".
 - When Vision finds exactly one object, the app looks once more in the areas beside it, so that a less prominent second item also gets a frame. This was tuned on one phone picture.
-- All 12 app tests pass on the phone. In the simulator 10 pass and the 2 box tests are skipped, because they need a real phone. Output in `results/m4_evidence/`.
+- When the highest score is under 60%, the app names the two most likely materials, for example "Glass or Plastic?", and the frame turns grey. The 60% limit is an interface choice. It was not tuned on data, and wrong answers above it still happen.
+- All 13 app tests pass on the phone. In the simulator 11 pass and the 2 box tests are skipped, because they need a real phone. Output in `results/m4_evidence/`.
 - The live camera shows a running average so the label does not flicker. A chosen photo shows the raw model output.
 
 **The boxes do not come from the trained model.** ResNet-18 only learned class names. The boxes come from Apple's `VNGenerateForegroundInstanceMaskRequest`, which was not trained in this project and finds any foreground object, not only waste. ResNet-18 then names each cut-out and always chooses one of the nine classes, even for something that is not waste. No detection accuracy has been measured. The simulator does not support the boxes.
@@ -173,8 +174,8 @@ MacBook Pro, Apple M5 Pro, macOS 27.2.1, Python 3.13.13, torch 2.14.1 (5 threads
 
 - One label per photo: the model does not detect or separate several objects in one image. Only the iPhone app's live camera frames objects, using Apple's Vision framework.
 - Trained on photos from one waste facility (RealWaste) and on single items with a white background (TrashNet). Home photos can look different from both.
-- Glass and plastic are still confused at times. Miscellaneous Trash has the lowest validation F1 (0.80).
-- The confidence is a softmax score, not a calibrated probability. Scores under 50% are flagged on the page.
+- Glass and plastic are still confused at times. In one live try, a glass perfume bottle was called Plastic (55%). Miscellaneous Trash has the lowest validation F1 (0.80).
+- The confidence is a softmax score, not a calibrated probability. Scores under 50% are flagged on the page (under 60% in the iPhone app).
 - The reported numbers are validation results; the final test evaluation comes later.
 - It does not know local recycling rules.
 

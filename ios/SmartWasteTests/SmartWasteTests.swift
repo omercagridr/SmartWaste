@@ -75,6 +75,17 @@ final class SmartWasteTests: XCTestCase {
         XCTAssertEqual(smoother.add([0, 1]), [0, 1])
     }
 
+    func testUnsureResultNamesTwoMaterials() {
+        func title(_ glass: Double, _ plastic: Double) -> String {
+            Prediction(classes: ["Glass", "Paper", "Plastic"], probabilities: [glass, 0.02, plastic],
+                       milliseconds: 0).title
+        }
+        XCTAssertEqual(title(0.43, 0.55), "Glass or Plastic?")
+        XCTAssertEqual(title(0.55, 0.43), "Glass or Plastic?")
+        XCTAssertEqual(title(0.70, 0.28), "Glass")
+        XCTAssertEqual(title(0.60, 0.38), "Glass")   // exactly at the limit counts as sure
+    }
+
     func testCropIsSquareAndStaysInsideTheImage() {
         // Every pixel stores its own column and row, so the crop position can be checked.
         var image = RGBImage(width: 100, height: 100, pixels: [])
