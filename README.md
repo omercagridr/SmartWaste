@@ -37,8 +37,8 @@ Validation results, one seed. The run with the highest mean macro-F1 of the two 
 
 `results/retraining/` holds the curves, confusion matrices, history and TrashNet split of these runs. The other files in `results/` belong to the first model.
 
-Retraining notebook: `notebook/SmartWaste_retraining.ipynb` (outputs retained).
-Training notebook: `notebook/SmartWaste_training.ipynb` (outputs retained) — [Colab link](https://colab.research.google.com/drive/1Xq6ne3CHeYQFku-VsRmTMOTVdXaqlQAy?usp=sharing)
+Retraining notebook (current model): `notebook/SmartWaste_retraining.ipynb` (outputs retained) — [Colab link](https://colab.research.google.com/drive/1HgoZDVCo-2wZm0euhOmt3_csBa-KasD1?usp=sharing)
+Training notebook (first model): `notebook/SmartWaste_training.ipynb` (outputs retained) — [Colab link](https://colab.research.google.com/drive/1Xq6ne3CHeYQFku-VsRmTMOTVdXaqlQAy?usp=sharing)
 Parity notebook: `notebook/parity_reference.ipynb` (current model, outputs retained) — [Colab link](https://colab.research.google.com/drive/1iny_RXeItt4tUYijVcndFEpqFP3AAeti?usp=sharing)
 
 ## Project structure
