@@ -47,7 +47,7 @@ enum MaskBoxes {
 enum ObjectCrop {
     /// Side of the cut-out compared with the longer side of the object. The
     /// training photos show the object with a lot of background. A tight cut-out
-    /// (1.2) lowered the accuracy on the 713 validation photos from 82.3% to 79.8%.
+    /// (1.2) lowered the first model's accuracy on the 713 validation photos from 82.3% to 79.8%.
     static let margin = 1.9
 
     /// The square of pixels around a box that the classifier gets. It is a

@@ -4,23 +4,40 @@ SmartWaste is a small Flask web app that takes a photo of one waste item and pre
 
 ## Model and data
 
-- **Baseline:** the same pretrained ResNet-18 with the whole backbone frozen and only the new 9-class layer trained (lr 1e-3, up to 5 epochs). It shows what ImageNet features give without any fine-tuning.
-- **Model:** ResNet-18 pretrained on ImageNet (torchvision), last layer replaced with a 9-class linear layer. Partial fine-tuning: `layer4` (lr 1e-5) and `fc` (lr 5e-4), AdamW, cross-entropy, BatchNorm statistics kept frozen. Selected by validation macro-F1.
-- **Data:** RealWaste [UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/908/realwaste), 4,752 photos, 9 classes, licence listed by UCI as CC BY 4.0. The dataset is not included in this repository; the training notebook downloads it.
-- **Split:** group-aware 70/15/15 split (3,325 / 713 / 714), seed 42. The test set has not been used yet.
-- **Validation results** (713 validation images, not the test set):
+- **Model in the app (`resnet18_v2.pth`):** ResNet-18 pretrained on ImageNet (torchvision) with a new 9-class layer. `layer3` and `layer4` (lr 5e-5) and `fc` (lr 5e-4) are fine-tuned for up to 15 epochs with AdamW and cross-entropy. BatchNorm statistics stay frozen.
+- **RealWaste:** [UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/908/realwaste), 4,752 photos, 9 classes, licence listed by UCI as CC BY 4.0. Group-aware 70/15/15 split (3,325 / 713 / 714), seed 42.
+- **TrashNet:** [garythung/trashnet](https://github.com/garythung/trashnet), MIT licence, 2,390 photos from the five classes that also exist in RealWaste. Split 1,672 / 357 / 361. Photos that look almost the same stay in the same part.
+- Neither dataset is in this repository; the notebooks download them. **Neither test set has been used for evaluation yet.** The exception is the five TrashNet photos below, which are part of its test set.
 
-| Model | Accuracy | Macro-F1 |
+### First model and why it was replaced
+
+The Milestone 2 model (`notebook/SmartWaste_training.ipynb`) was trained on RealWaste only:
+
+| First models, 713 RealWaste validation photos | Accuracy | Macro-F1 |
 |---|---:|---:|
 | Baseline: ResNet-18, frozen backbone (only `fc` trained) | 0.7574 | 0.7558 |
-| **ResNet-18, partial fine-tuning (used in the app)** | **0.8233** | **0.8344** |
+| ResNet-18, partial fine-tuning (`layer4` + `fc`, 6 epochs) | 0.8233 | 0.8344 |
 
-Re-running the notebook on Colab (13 Dec 2026, after removing the old HOG + SVM cells) gave the same validation results and a byte-identical `resnet18_partial.pth` (SHA-256 below), so the fixed seeds and deterministic cuDNN settings made the training reproducible on the same Colab setup.
+On 750 TrashNet photos the second one was right in only 46.9% of cases, and called 78 of 150 plastic items glass (`results/m4_evidence/trashnet_domain_shift.txt`). RealWaste photos all come from one facility, so this is a domain shift problem.
 
-The main validation errors (see `results/validation_confusion_matrix.png`): 13 plastic images predicted as glass and 12 glass as plastic, 10 metal as plastic, 10 plastic and 10 textile images as miscellaneous trash. Miscellaneous Trash has the lowest F1 (0.68). The partial model's validation macro-F1 was still rising at epoch 6, so a longer schedule might help; I have not tested that.
+### Ablation (`notebook/SmartWaste_retraining.ipynb`)
 
-`results/` holds the comparison table, training histories, curves, confusion matrix and the split manifest (which image is in which split) from this run.
+Validation results, one seed. The run with the highest mean macro-F1 of the two validation sets was chosen, a rule fixed before training.
 
+| Run | RealWaste val (713) accuracy / macro-F1 | TrashNet val (357) accuracy / macro-F1 |
+|---|---:|---:|
+| A: original recipe | 0.8079 / 0.8187 | 0.5182 / 0.5224 |
+| B: longer training, also `layer3` | 0.8612 / 0.8692 | 0.4006 / 0.4218 |
+| C: B + stronger augmentation | 0.8822 / 0.8907 | 0.5294 / 0.5231 |
+| **D: C + TrashNet training photos (used in the app)** | **0.8906 / 0.8928** | **0.9272 / 0.9271** |
+
+- Longer training helped on RealWaste but made TrashNet worse. Stronger augmentation won that loss back. Only photos from the second dataset brought a large gain there.
+- In run D, 4 of 152 RealWaste and 2 of 68 TrashNet plastic photos were called glass (run A: 11 and 36).
+- TrashNet is now part of the training data, so its score no longer shows how the model does in a new setting. Photos from a phone are still an open test.
+
+`results/retraining/` holds the curves, confusion matrices, history and TrashNet split of these runs. The other files in `results/` belong to the first model.
+
+Retraining notebook: `notebook/SmartWaste_retraining.ipynb` (outputs retained).
 Training notebook: `notebook/SmartWaste_training.ipynb` (outputs retained) — [Colab link](https://colab.research.google.com/drive/1Xq6ne3CHeYQFku-VsRmTMOTVdXaqlQAy?usp=sharing)
 Parity notebook: `notebook/parity_reference.ipynb` — [Colab link](https://colab.research.google.com/drive/1MJe63NM4YqrSjCb2ANgq8f0zioWND9-d?usp=sharing)
 
@@ -32,7 +49,7 @@ src/model.py            builds ResNet-18 from config.json and loads the weights
 src/preprocessing.py    the same validation transform as the notebook
 src/inference.py        Predictor: loads the model once, predict()
 templates/, static/     the web page
-model/                  config.json, classes.json, resnet18_partial.pth
+model/                  config.json, classes.json, resnet18_v2.pth
 tests/                  smoke, invalid input and parity tests
 scripts/measure_latency.py   CPU timing for one prediction
 scripts/export_coreml.py     converts the trained weights for the iPhone app
@@ -46,9 +63,9 @@ How a request flows: browser → `POST /predict` in `app.py` (checks the file) �
 
 ## Model files
 
-`model/` holds the artefacts exported by the training notebook (Section 2 writes `classes.json`, Section 9 writes `config.json`, and the training loop in Section 6 saves the best `state_dict` as `resnet18_partial.pth`). The weights file is about 45 MB, so it is stored in the repository (GitHub's limit is 100 MB).
+`model/` holds the files exported by Section 7 of the retraining notebook. The weights file is about 45 MB, so it is stored in the repository (GitHub's limit is 100 MB).
 
-SHA-256 of `resnet18_partial.pth`: `ebbdd36b812a23e10949794662800261ff13fd31c396f8f4fe47b9bb5c454b33`
+SHA-256 of `resnet18_v2.pth`: `7798fefdb780be294ee27c53cc22c0c6240a99df348c058c86f4bbd4f685cef5`
 
 The app reads image size, normalisation values, class order and the weights file name from these files. Nothing the training decided is typed into the app code.
 
@@ -88,6 +105,8 @@ On the MacBook: `12 passed, 3 skipped in 0.73s` before the parity reference was 
 
 ### Parity with the notebook
 
+**The results in this section are from the first model. The check has to be repeated on Colab for `resnet18_v2.pth`; until then `parity_reference.json` is missing and the 3 parity tests are skipped.**
+
 1. Open `notebook/parity_reference.ipynb` in Colab, upload the three model files and the three photos in `tests/parity_images/`, run all cells.
 2. Put the downloaded `parity_reference.json` in `tests/parity_images/`.
 3. `python -m pytest tests/test_parity.py -v -s` — passes if every class probability differs by less than 0.001.
@@ -106,15 +125,15 @@ All differences are at least three orders of magnitude below the 0.001 tolerance
 
 Five TrashNet photos (MIT licence, see `tests/unseen_images/SOURCE.md`), one per shared class, chosen by a fixed rule before running the model. Predictions from the app's inference code:
 
-| Photo | Actual | Prediction | Confidence | Correct? |
-|---|---|---|---:|---|
-| `trashnet_glass1.jpg` | Glass | Glass | 0.969 | yes |
-| `trashnet_metal1.jpg` | Metal | Metal | 0.548 | yes (Glass 0.442 close behind) |
-| `trashnet_paper1.jpg` | Paper | Cardboard | 0.913 | no |
-| `trashnet_plastic1.jpg` | Plastic | Cardboard | 0.583 | no |
-| `trashnet_cardboard1.jpg` | Cardboard | Miscellaneous Trash | 0.424 | no (flagged as low confidence) |
+| Photo | Actual | First model | Current model |
+|---|---|---|---|
+| `trashnet_glass1.jpg` | Glass | Glass 0.969 | Glass 0.998 |
+| `trashnet_metal1.jpg` | Metal | Metal 0.548 | Metal 1.000 |
+| `trashnet_paper1.jpg` | Paper | **Cardboard 0.913 (wrong)** | Paper 0.996 |
+| `trashnet_plastic1.jpg` | Plastic | **Cardboard 0.583 (wrong)** | **Glass 0.967 (wrong)** |
+| `trashnet_cardboard1.jpg` | Cardboard | **Miscellaneous Trash 0.424 (wrong)** | Cardboard 1.000 |
 
-These came from my development container; the MacBook gave the same glass prediction (0.969) in the latency run, and parity shows the two machines agree to below 1e-6. Two of five are correct, far below the validation accuracy. TrashNet photos show single items on a plain white background, unlike RealWaste's landfill photos, so this is a clear domain-shift effect. The confident paper → cardboard error shows why the confidence should not be read as a probability.
+The five photos were not used for training or model selection. But the current model has seen other TrashNet photos, so four out of five does not prove that it works in a new setting. The plastic photo is a confident mistake: the confidence should not be read as a probability.
 
 ### CPU inference time
 
@@ -141,11 +160,11 @@ MacBook Pro, Apple M5 Pro, macOS 27.2.1, Python 3.13.13, torch 2.14.1 (5 threads
 
 **How it works:** camera frame → centre square (the area shown on screen) → Apple's Vision framework finds up to four foreground objects → a square cut-out around each object → resize to 224×224 → Core ML model → average over the last frames → frame and label on the picture, top 3 classes below. Without an object, the whole square is classified and no frame is drawn. A chosen photo is always classified as a whole.
 
-- `scripts/export_coreml.py` converts `resnet18_partial.pth`. There is no retraining. Normalisation and softmax are inside the converted model, and the class names and image size are stored in it. The converted model is in the repository, so this script is only needed again if the weights change (`scripts/requirements-coreml.txt`, separate environment).
+- `scripts/export_coreml.py` converts `resnet18_v2.pth`. There is no retraining. Normalisation and softmax are inside the converted model, and the class names and image size are stored in it. The converted model is in the repository, so this script is only needed again if the weights change (`scripts/requirements-coreml.txt`, separate environment).
 - `ImageResizer.swift` repeats Pillow's bilinear resize, because the iOS resizers give different pixels from the training notebook.
-- Parity: the converted model matches the notebook when it gets the same pixels (`tests/parity_images/*.png`, the JPEG photos as decoded by Pillow; tolerance 0.001). iOS decodes JPEG files slightly differently from Pillow, so a chosen JPEG photo can differ more: up to 0.0071 on an iPhone 14 Pro Max (iOS 26.6, metal photo) and up to 0.0113 in the simulator (iOS 27.3, paper photo). The top class was the same for all three photos.
+- Parity (measured with the first model, to be repeated): the converted model matches the notebook when it gets the same pixels (`tests/parity_images/*.png`, the JPEG photos as decoded by Pillow; tolerance 0.001). iOS decodes JPEG files slightly differently from Pillow, so a chosen JPEG photo can differ more: up to 0.0071 on an iPhone 14 Pro Max (iOS 26.6, metal photo) and up to 0.0113 in the simulator (iOS 27.3, paper photo). The top class was the same for all three photos.
 - Speed on the iPhone 14 Pro Max: mean 15 ms per prediction in the first test run and 12 ms in the second (resize + model, 10 runs each, same photo). With object boxes, one frame takes a median of 44 ms with one object and 83 ms with three (20 runs on still pictures).
-- The cut-out is 1.9 times the longer side of the object, because the training photos show items with a lot of background. On the 713 RealWaste validation photos the whole photo gives 82.3% accuracy, this cut-out 81.3% and a tight one (1.2) 79.8%. The size was chosen on the same validation photos.
+- The cut-out is 1.9 times the longer side of the object, because the training photos show items with a lot of background. With the first model, on the 713 RealWaste validation photos, the whole photo gives 82.3% accuracy, this cut-out 81.3% and a tight one (1.2) 79.8%. The size was chosen on the same validation photos.
 - All 11 app tests pass on the phone. In the simulator 9 pass and the 2 box tests are skipped, because they need a real phone. Output in `results/m4_evidence/`.
 - The live camera shows a running average so the label does not flicker. A chosen photo shows the raw model output.
 
@@ -154,9 +173,8 @@ MacBook Pro, Apple M5 Pro, macOS 27.2.1, Python 3.13.13, torch 2.14.1 (5 threads
 ## Limitations
 
 - One label per photo: the model does not detect or separate several objects in one image. Only the iPhone app's live camera frames objects, using Apple's Vision framework.
-- Trained on RealWaste photos from one Australian landfill site, so lighting, backgrounds and object types differ from home photos. On five TrashNet photos (white background) only two were correct, well below the validation score.
-- On 750 TrashNet photos (150 for each of five shared classes) the model is right in only 46.9% of cases, and calls 78 of 150 plastic items glass (`results/m4_evidence/trashnet_domain_shift.txt`). `notebook/SmartWaste_retraining.ipynb` tests ways to improve this; it has not been run yet.
-- Glass and plastic are often confused, and Miscellaneous Trash is the weakest class (validation F1 about 0.68).
+- Trained on photos from one waste facility (RealWaste) and on single items with a white background (TrashNet). Home photos can look different from both.
+- Glass and plastic are still confused at times. Miscellaneous Trash has the lowest validation F1 (0.80).
 - The confidence is a softmax score, not a calibrated probability. Scores under 50% are flagged on the page.
 - The reported numbers are validation results; the final test evaluation comes later.
 - It does not know local recycling rules.
