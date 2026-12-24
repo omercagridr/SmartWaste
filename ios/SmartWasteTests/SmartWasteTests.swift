@@ -81,9 +81,9 @@ final class SmartWasteTests: XCTestCase {
         for y in 0..<100 { for x in 0..<100 { image.pixels += [UInt8(x), UInt8(y), 0] } }
 
         let middle = ObjectCrop.square(around: CGRect(x: 0.4, y: 0.3, width: 0.2, height: 0.4), in: image)
-        XCTAssertEqual([middle.width, middle.height], [48, 48])   // 40 pixels plus 10% on each side
-        XCTAssertEqual(Array(middle.pixels.prefix(2)), [26, 26])
-        XCTAssertEqual(middle.pixels.count, 48 * 48 * 3)
+        XCTAssertEqual([middle.width, middle.height], [76, 76])   // 1.9 times 40 pixels
+        XCTAssertEqual(Array(middle.pixels.prefix(2)), [12, 12])
+        XCTAssertEqual(middle.pixels.count, 76 * 76 * 3)
 
         let corner = ObjectCrop.square(around: CGRect(x: 0.8, y: 0.8, width: 0.2, height: 0.2), in: image)
         XCTAssertEqual(Array(corner.pixels.suffix(3)), [99, 99, 0])

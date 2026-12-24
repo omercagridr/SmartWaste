@@ -20,7 +20,7 @@ testSpeed average 0.012 s: 0.016399 0.012313 0.012213 0.012457 0.011053 0.011624
 iPhone 18 Pro simulator, iOS 27.3 (24C64): 11 tests, 9 passed, 2 skipped (testLiveFrameSpeed,
 testObjectFinderFramesTheBottle need a real phone), 0 failures. Parity differences as in ios_simulator_tests.txt.
 
-Crop comparison on five TrashNet photos (Mac, first version with crop margin 1.15; the final app uses 1.2):
+Crop comparison on five TrashNet photos (Mac, first version with crop margin 1.15; later versions use 1.2 and then 1.9):
 photo      whole photo                  framed cut-out
 cardboard  Miscellaneous Trash 0.44     no box
 glass      Glass 0.97                   Glass 1.00
@@ -30,3 +30,12 @@ plastic    Cardboard 0.56               Cardboard 0.47
 Five photos are too few for a general conclusion.
 
 Not checked: box accuracy, and flicker with a moving camera.
+
+Crop margin, measured on the RealWaste validation split (713 photos, app code on the Mac). The margin was chosen on
+this same split, so these numbers are slightly optimistic. The held-out test set was not used.
+input              accuracy  macro-F1  glass recall  plastic recall
+whole photo        0.823     0.834     0.83          0.73
+margin 1.2         0.798     0.807     0.72          0.62
+margin 1.9 (final) 0.813     0.823     0.80          0.68
+Vision found one box in 707 photos, none in 3 and several in 3.
+With margin 1.9 on the iPhone 14 Pro Max: 11/11 tests passed, median 43.70 ms per frame with 1 object, 82.72 ms with 3.

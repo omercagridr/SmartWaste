@@ -33,7 +33,7 @@ struct ProbabilitySmoother {
     let newFrameWeight: Double
     private var average: [Double]?
 
-    init(newFrameWeight: Double = 0.35) {
+    init(newFrameWeight: Double = 0.2) {
         self.newFrameWeight = newFrameWeight
     }
 

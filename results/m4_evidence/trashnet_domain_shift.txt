@@ -1,0 +1,7 @@
+Current model (resnet18_partial) on TrashNet, 24 Dec 2026. 750 photos never used in training: 150 random photos (seed 0)
+from each of the five TrashNet classes that also exist in RealWaste. Whole photo, top class out of all nine classes.
+accuracy 0.469 (RealWaste validation: 0.823)
+recall: Cardboard 0.45, Glass 0.78, Metal 0.45, Paper 0.49, Plastic 0.18
+150 plastic photos were predicted as: Glass 78, Cardboard 32, Plastic 27, Miscellaneous Trash 6, Metal 3, other 4
+150 glass photos were predicted as: Glass 117, Cardboard 17, Metal 7, Plastic 6, Miscellaneous Trash 2, other 1
+Predictions above 80% confidence (47% of the photos): only 0.585 correct.

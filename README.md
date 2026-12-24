@@ -144,7 +144,8 @@ MacBook Pro, Apple M5 Pro, macOS 27.2.1, Python 3.13.13, torch 2.14.1 (5 threads
 - `scripts/export_coreml.py` converts `resnet18_partial.pth`. There is no retraining. Normalisation and softmax are inside the converted model, and the class names and image size are stored in it. The converted model is in the repository, so this script is only needed again if the weights change (`scripts/requirements-coreml.txt`, separate environment).
 - `ImageResizer.swift` repeats Pillow's bilinear resize, because the iOS resizers give different pixels from the training notebook.
 - Parity: the converted model matches the notebook when it gets the same pixels (`tests/parity_images/*.png`, the JPEG photos as decoded by Pillow; tolerance 0.001). iOS decodes JPEG files slightly differently from Pillow, so a chosen JPEG photo can differ more: up to 0.0071 on an iPhone 14 Pro Max (iOS 26.6, metal photo) and up to 0.0113 in the simulator (iOS 27.3, paper photo). The top class was the same for all three photos.
-- Speed on the iPhone 14 Pro Max: mean 15 ms per prediction in the first test run and 12 ms in the second (resize + model, 10 runs each, same photo). With object boxes, one frame takes a median of 47 ms with one object and 82 ms with three (20 runs on still pictures).
+- Speed on the iPhone 14 Pro Max: mean 15 ms per prediction in the first test run and 12 ms in the second (resize + model, 10 runs each, same photo). With object boxes, one frame takes a median of 44 ms with one object and 83 ms with three (20 runs on still pictures).
+- The cut-out is 1.9 times the longer side of the object, because the training photos show items with a lot of background. On the 713 RealWaste validation photos the whole photo gives 82.3% accuracy, this cut-out 81.3% and a tight one (1.2) 79.8%. The size was chosen on the same validation photos.
 - All 11 app tests pass on the phone. In the simulator 9 pass and the 2 box tests are skipped, because they need a real phone. Output in `results/m4_evidence/`.
 - The live camera shows a running average so the label does not flicker. A chosen photo shows the raw model output.
 
@@ -154,6 +155,7 @@ MacBook Pro, Apple M5 Pro, macOS 27.2.1, Python 3.13.13, torch 2.14.1 (5 threads
 
 - One label per photo: the model does not detect or separate several objects in one image. Only the iPhone app's live camera frames objects, using Apple's Vision framework.
 - Trained on RealWaste photos from one Australian landfill site, so lighting, backgrounds and object types differ from home photos. On five TrashNet photos (white background) only two were correct, well below the validation score.
+- On 750 TrashNet photos (150 for each of five shared classes) the model is right in only 46.9% of cases, and calls 78 of 150 plastic items glass (`results/m4_evidence/trashnet_domain_shift.txt`). `notebook/SmartWaste_retraining.ipynb` tests ways to improve this; it has not been run yet.
 - Glass and plastic are often confused, and Miscellaneous Trash is the weakest class (validation F1 about 0.68).
 - The confidence is a softmax score, not a calibrated probability. Scores under 50% are flagged on the page.
 - The reported numbers are validation results; the final test evaluation comes later.
