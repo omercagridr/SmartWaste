@@ -7,7 +7,7 @@ SmartWaste is a small Flask web app that takes a photo of one waste item and pre
 - **Model in the app (`resnet18_v2.pth`):** ResNet-18 pretrained on ImageNet (torchvision) with a new 9-class layer. `layer3` and `layer4` (lr 5e-5) and `fc` (lr 5e-4) are fine-tuned for up to 15 epochs with AdamW and cross-entropy. BatchNorm statistics stay frozen.
 - **RealWaste:** [UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/908/realwaste), 4,752 photos, 9 classes, licence listed by UCI as CC BY 4.0. Group-aware 70/15/15 split (3,325 / 713 / 714), seed 42.
 - **TrashNet:** [garythung/trashnet](https://github.com/garythung/trashnet), MIT licence, 2,390 photos from the five classes that also exist in RealWaste. Split 1,672 / 357 / 361. Photos that look almost the same stay in the same part.
-- Neither dataset is in this repository; the notebooks download them. **Neither test set has been used for evaluation yet.** The exception is the five TrashNet photos below, which are part of its test set.
+- Neither dataset is in this repository; the notebooks download them. **Neither test set has been used for evaluation yet.** There are two exceptions on the TrashNet side: the five photos below are part of its test set, and 113 of the 750 photos that were used to check the first model (next section) later fell into it.
 
 ### First model and why it was replaced
 
