@@ -31,7 +31,7 @@ Validation results, one seed. The run with the highest mean macro-F1 of the two 
 | C: B + stronger augmentation | 0.8822 / 0.8907 | 0.5294 / 0.5231 |
 | **D: C + TrashNet training photos (used in the app)** | **0.8906 / 0.8928** | **0.9272 / 0.9271** |
 
-- Longer training helped on RealWaste but made TrashNet worse. Stronger augmentation won that loss back. Only photos from the second dataset brought a large gain there.
+- Run B (longer training, `layer3` also trained, higher backbone learning rate) helped on RealWaste but made TrashNet worse. It changes three things at once, so the effect cannot be put down to one of them. Stronger augmentation won that loss back. Only photos from the second dataset brought a large gain there.
 - In run D, 4 of 152 RealWaste and 2 of 68 TrashNet plastic photos were called glass (run A: 11 and 36).
 - TrashNet is now part of the training data, so its score no longer shows how the model does in a new setting. Photos from a phone are still an open test.
 
