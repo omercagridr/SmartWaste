@@ -1,0 +1,17 @@
+iPhone app tests on a real phone, 24 Dec 2026. iPhone 14 Pro Max, iOS 26.6, built with Xcode 27.3.
+Summary of the test run (not the full log). 6 of 6 tests passed.
+
+testProbabilitiesMatchNotebook (PNG, tolerance 0.001): passed
+PARITY trashnet_metal1.png: largest difference 1.5497207641601562e-06
+PARITY trashnet_glass1.png: largest difference 1.1920928955078125e-07
+PARITY trashnet_paper1.png: largest difference 4.470348358154297e-08
+
+testJPEGPhotosGiveSameTopClass (same top class required, no numeric limit): passed
+PARITY trashnet_glass1.jpg: largest difference 0.0008485317230224609
+PARITY trashnet_metal1.jpg: largest difference 0.007125794887542725
+PARITY trashnet_paper1.jpg: largest difference 0.00037926435470581055
+
+testSpeed: resize + model for trashnet_glass1.jpg (file decoding not included), seconds, 10 runs after one warm-up run
+0.018889 0.017685 0.017996 0.021618 0.011552 0.011187 0.011853 0.012350 0.013150 0.013551  (mean 0.015)
+
+testInvalidFileIsRejected, testVerySmallImageStillWorks, testSmootherAveragesAndResets: passed

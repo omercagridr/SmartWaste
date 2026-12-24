@@ -143,7 +143,8 @@ MacBook Pro, Apple M5 Pro, macOS 27.2.1, Python 3.13.13, torch 2.14.1 (5 threads
 
 - `scripts/export_coreml.py` converts `resnet18_partial.pth`. There is no retraining. Normalisation and softmax are inside the converted model, and the class names and image size are stored in it. The converted model is in the repository, so this script is only needed again if the weights change (`scripts/requirements-coreml.txt`, separate environment).
 - `ImageResizer.swift` repeats Pillow's bilinear resize, because the iOS resizers give different pixels from the training notebook.
-- Parity: the converted model matches the notebook when it gets the same pixels (`tests/parity_images/*.png`, the JPEG photos as decoded by Pillow; tolerance 0.001). iOS decodes JPEG files slightly differently from Pillow, so a chosen JPEG photo can differ more: in the simulator (iOS 27.3) the largest difference was 0.0025 for the glass, 0.0035 for the metal and 0.0113 for the paper photo, with the same top class each time.
+- Parity: the converted model matches the notebook when it gets the same pixels (`tests/parity_images/*.png`, the JPEG photos as decoded by Pillow; tolerance 0.001). iOS decodes JPEG files slightly differently from Pillow, so a chosen JPEG photo can differ more: up to 0.0071 on an iPhone 14 Pro Max (iOS 26.6, metal photo) and up to 0.0113 in the simulator (iOS 27.3, paper photo). The top class was the same for all three photos.
+- Speed on the iPhone 14 Pro Max: mean 15 ms per prediction (resize + model, 10 runs, same photo). All 6 app tests pass on the phone and in the simulator; output in `results/m4_evidence/`.
 - The live camera shows a running average so the label does not flicker. A chosen photo shows the raw model output.
 
 **It classifies, it does not detect objects.** ResNet-18 gives one label for the whole square. It cannot draw boxes or name several items at once, and it always chooses one of the nine classes, even when no waste is visible.
@@ -167,7 +168,7 @@ Milestone 4 (final submission, due 8 January 2027):
 - [ ] Error analysis of misclassified images
 - [ ] Critical related-work review and comparison with published RealWaste results
 - [ ] Final report in the IEEE conference template (at most 10 pages), with GitHub, Colab and video links under the author line
-- [ ] Mobile app: classify waste live from the phone camera, running the model on the device (code in `ios/`; still to be built and tested on the iPhone)
+- [ ] Mobile app: classify waste live from the phone camera, running the model on the device (code in `ios/`; runs on the iPhone, live camera still to be tried on real items)
 - [ ] 10–15 minute demo video (unlisted YouTube link)
 
 ## Credits and AI use
