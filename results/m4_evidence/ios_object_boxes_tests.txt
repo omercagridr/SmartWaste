@@ -1,0 +1,41 @@
+iPhone app with object boxes, 24 Dec 2026. Built with Xcode 27.3 (27C47), Debug build.
+Summary of the test runs (not the full logs).
+
+iPhone 14 Pro Max, iOS 26.6: 11 tests, 0 failures
+Passed: testCropIsSquareAndStaysInsideTheImage, testInvalidFileIsRejected, testJPEGPhotosGiveSameTopClass,
+testLiveFrameSpeed, testMaskBoxesAreSortedAndIgnoreNoise, testObjectFinderFramesTheBottle,
+testProbabilitiesMatchNotebook, testSmootherAveragesAndResets, testSpeed,
+testTrackerKeepsIdsAndForgetsLostObjects, testVerySmallImageStillWorks
+PARITY trashnet_glass1.png: largest difference 1.1920928955078125e-07
+PARITY trashnet_metal1.png: largest difference 1.5497207641601562e-06
+PARITY trashnet_paper1.png: largest difference 4.470348358154297e-08
+PARITY trashnet_glass1.jpg: largest difference 0.0008485317230224609
+PARITY trashnet_metal1.jpg: largest difference 0.007125794887542725
+PARITY trashnet_paper1.jpg: largest difference 0.00037926435470581055
+LIVE FRAME with 1 object(s): median 47.332048416137695 ms, slowest 59.66901779174805 ms
+LIVE FRAME with 3 object(s): median 81.62498474121094 ms, slowest 88.60397338867188 ms
+(20 timed runs each after one warm-up; Vision + crop + classification on still pictures, not camera capture or drawing)
+testSpeed average 0.012 s: 0.016399 0.012313 0.012213 0.012457 0.011053 0.011624 0.009724 0.010105 0.010359 0.010984
+
+iPhone 18 Pro simulator, iOS 27.3 (24C64): 11 tests, 9 passed, 2 skipped (testLiveFrameSpeed,
+testObjectFinderFramesTheBottle need a real phone), 0 failures. Parity differences as in ios_simulator_tests.txt.
+
+Crop comparison on five TrashNet photos (Mac, first version with crop margin 1.15; later versions use 1.2 and then 1.9):
+photo      whole photo                  framed cut-out
+cardboard  Miscellaneous Trash 0.44     no box
+glass      Glass 0.97                   Glass 1.00
+metal      Metal 0.54                   Metal 0.92
+paper      Cardboard 0.90               Cardboard 0.82
+plastic    Cardboard 0.56               Cardboard 0.47
+Five photos are too few for a general conclusion.
+
+Not checked: box accuracy, and flicker with a moving camera.
+
+Crop margin, measured on the RealWaste validation split (713 photos, app code on the Mac). The margin was chosen on
+this same split, so these numbers are slightly optimistic. The held-out test set was not used.
+input              accuracy  macro-F1  glass recall  plastic recall
+whole photo        0.823     0.834     0.83          0.73
+margin 1.2         0.798     0.807     0.72          0.62
+margin 1.9 (final) 0.813     0.823     0.80          0.68
+Vision found one box in 707 photos, none in 3 and several in 3.
+With margin 1.9 on the iPhone 14 Pro Max: 11/11 tests passed, median 43.70 ms per frame with 1 object, 82.72 ms with 3.

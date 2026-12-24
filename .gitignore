@@ -7,3 +7,7 @@ __pycache__/
 realwaste_data/
 RealWaste/
 *.zip
+# Xcode
+xcuserdata/
+DerivedData/
+.DS_Store

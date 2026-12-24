@@ -1,7 +1,8 @@
 {
   "architecture": "resnet18",
   "weights_source": "torchvision ImageNet pretrained",
-  "selected_model": "resnet18_partial",
+  "selected_model": "resnet18_v2",
+  "selected_run": "D_plus_trashnet",
   "image_size": 224,
   "mean": [
     0.485,
@@ -25,10 +26,11 @@
     "Vegetation"
   ],
   "seed": 42,
-  "selection_metric": "validation macro-F1",
+  "selection_metric": "mean of RealWaste and TrashNet validation macro-F1",
   "test_used": false,
   "torch_version": "2.14.1+cu130",
   "torchvision_version": "0.29.1+cu130",
   "data_source": "https://archive.ics.uci.edu/static/public/908/realwaste.zip",
-  "data_license_as_listed_by_UCI": "CC BY 4.0"
+  "data_license_as_listed_by_UCI": "CC BY 4.0",
+  "extra_training_data": "TrashNet (MIT), https://raw.githubusercontent.com/garythung/trashnet/master/data/dataset-resized.zip"
 }

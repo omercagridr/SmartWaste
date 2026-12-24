@@ -1,0 +1,18 @@
+iPhone app with the retrained model (resnet18_v2.pth), 24 Dec 2026. iPhone 14 Pro Max, iOS 26.6, Xcode 27.3.
+Summary of the runs (not the full logs). iPhone: 12 of 12 tests passed. Simulator: 10 passed, 2 skipped.
+The parity test of this run used a reference made with PyTorch on the MacBook; the Colab reference is still to come.
+
+Crop margin on the RealWaste validation split (713 photos, Vision boxes, app code on the Mac; test set not used):
+margin  accuracy  macro-F1  glass recall  plastic recall
+1.0     0.864     0.868     0.64          0.83
+1.2     0.884     0.889     0.77          0.84   (final)
+1.35    0.884     0.888     0.80          0.84
+1.5     0.886     0.889     0.84          0.86
+1.9     0.888     0.892     0.83          0.86
+
+Phone picture of a cluttered room (one picture): plastic bottle Plastic .73 on this run's box at 1.9 and .99 at 1.2;
+printed carton Cardboard .78 at 1.9 (background included) and Paper .97 at 1.2 (wrong).
+The app itself had shown "Cardboard" for the bottle with margin 1.9.
+
+Second search beside a single object: several boxes in 3 of 713 single-object validation photos. Tuned on one picture.
+Time per live frame on still pictures: median 92.36 ms with 1 object (slowest 112.87), 80.92 ms with 3 objects.

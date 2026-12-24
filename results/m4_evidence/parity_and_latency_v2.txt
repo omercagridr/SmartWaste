@@ -1,0 +1,31 @@
+Retrained model (resnet18_v2.pth) against notebook/parity_reference.ipynb, run on Colab (torch 2.14.1+cpu), 24 Dec 2026.
+Lines copied from the test runs (not the full logs).
+
+FLASK APP, MacBook Pro (Apple M5 Pro, macOS 27.2.1), Python 3.13.13, torch 2.14.1: 15 passed in 0.27s
+trashnet_glass1.jpg: largest difference 1.14e-08
+trashnet_metal1.jpg: largest difference 7.13e-10
+trashnet_paper1.jpg: largest difference 1.72e-08
+
+CPU LATENCY, same MacBook (scripts/measure_latency.py), 5 threads
+Model load time: 0.10 s
+Image: tests/unseen_images/trashnet_glass1.jpg -> Glass (0.998)
+Single prediction over 30 runs (after 5 warm-up): median 6.8 ms, mean 6.8 ms, min 6.7 ms, max 7.4 ms
+
+IPHONE APP, iPhone 14 Pro Max, iOS 26.6: 12 tests, 0 failures
+PARITY trashnet_glass1.png: largest difference 1.979060471057892e-08
+PARITY trashnet_metal1.png: largest difference 1.0913936421275139e-10
+PARITY trashnet_paper1.png: largest difference 2.3050233721733093e-08
+PARITY trashnet_glass1.jpg: largest difference 0.0002257823944091797
+PARITY trashnet_metal1.jpg: largest difference 2.6481429813429713e-06
+PARITY trashnet_paper1.jpg: largest difference 7.54338689148426e-05
+LIVE FRAME with 1 object(s): median 84.25891399383545 ms, slowest 117.2950267791748 ms
+LIVE FRAME with 3 object(s): median 69.82994079589844 ms, slowest 76.99096202850342 ms
+testSpeed average 0.012 s
+
+SIMULATOR, iPhone 18 Pro, iOS 27.3: 12 tests, 2 skipped, 0 failures
+PARITY trashnet_glass1.png: largest difference 3.9814040064811707e-08
+PARITY trashnet_metal1.png: largest difference 2.0372681319713593e-10
+PARITY trashnet_paper1.png: largest difference 1.4668330550193787e-08
+PARITY trashnet_glass1.jpg: largest difference 7.528066635131836e-05
+PARITY trashnet_metal1.jpg: largest difference 3.337860107421875e-06
+PARITY trashnet_paper1.jpg: largest difference 0.0005332231521606445

@@ -1,0 +1,16 @@
+iPhone app tests, 24 Dec 2026. Xcode 27.3 (27C47), iPhone 18 Pro simulator, iOS 27.3 (24C64), on the MacBook.
+Summary of the xcodebuild test run (not the full log). 6 of 6 tests passed. Not yet tested on a real iPhone.
+
+testProbabilitiesMatchNotebook (PNG, tolerance 0.001): passed
+PARITY trashnet_metal1.png: largest difference 2.5033950805664062e-06
+PARITY trashnet_paper1.png: largest difference 6.556510925292969e-07
+PARITY trashnet_glass1.png: largest difference 2.384185791015625e-07
+
+testJPEGPhotosGiveSameTopClass (same top class required, no numeric limit): passed
+PARITY trashnet_metal1.jpg: largest difference 0.0034783780574798584
+PARITY trashnet_glass1.jpg: largest difference 0.0024629831314086914
+PARITY trashnet_paper1.jpg: largest difference 0.011285543441772461
+An earlier version of the test had a 0.01 limit for JPEG; the paper photo failed it.
+
+testInvalidFileIsRejected, testVerySmallImageStillWorks, testSmootherAveragesAndResets, testSpeed: passed
+testSpeed in the simulator: about 0.025 s per prediction on average (0.041 s in the first run). Not a phone measurement.

@@ -1,0 +1,4 @@
+iPhone app with the "Glass or Plastic?" label for scores under 60%, 24 Dec 2026.
+Summary of the test runs (counts only, not the full log).
+iPhone 14 Pro Max: 13 of 13 tests passed.
+Simulator: 11 passed, 2 skipped (they need a real iPhone).

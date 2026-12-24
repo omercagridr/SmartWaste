@@ -1,0 +1,547 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		1A32910009520FB411273FB3 /* SmartWaste.mlpackage in Sources */ = {isa = PBXBuildFile; fileRef = B9C2BDFA6455E17DBC9D1616 /* SmartWaste.mlpackage */; };
+		2015F9E8408BDB73F8068507 /* SmartWasteApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65D82931A5145F78209D5A97 /* SmartWasteApp.swift */; };
+		2676873B58B728BEA1F226B8 /* SmartWasteTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0C0BE6E6A39D0083F5AF7D /* SmartWasteTests.swift */; };
+		2BE4D599622DAD7F8C709535 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 74398C2BF6A1C21AB8113204 /* Assets.xcassets */; };
+		41AFD7BA64ADEFF1ECB6A506 /* LiveClassifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6B29FB8F62808BC01C9C901 /* LiveClassifier.swift */; };
+		44C2CC0EA5EAFD116C93557D /* ImageResizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A960A14C57DD41FD7698A3E /* ImageResizer.swift */; };
+		5A3C0F7E91B24D6688E1D204 /* ObjectTracker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A3C0F7E91B24D6688E1D203 /* ObjectTracker.swift */; };
+		71A58A3B0B488CF1849F4457 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5F0E875B4B21C5B877D6D4F /* ContentView.swift */; };
+		A55276DF18669A4BA87ADAEB /* ImageInput.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97DCAFCB7A0ED798849C4D8B /* ImageInput.swift */; };
+		5A3C0F7E91B24D6688E1D202 /* ObjectFinder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A3C0F7E91B24D6688E1D201 /* ObjectFinder.swift */; };
+		AFF07E4B7641D6555123B2DF /* WasteClassifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = E01E9F7C588F00A20A3BA350 /* WasteClassifier.swift */; };
+		C2AA059F138D1DD8388E4A4A /* trashnet_metal1.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 6F0AB2A486C49BFD7D024ACE /* trashnet_metal1.jpg */; };
+		AF01CF721C1B090A5F0402AF /* trashnet_metal1.png in Resources */ = {isa = PBXBuildFile; fileRef = B57CD2C3FE75BD7D3A275667 /* trashnet_metal1.png */; };
+		C991203DDF3DE1F1B1B71893 /* parity_reference.json in Resources */ = {isa = PBXBuildFile; fileRef = B2286D8EF0D1403C0C63478B /* parity_reference.json */; };
+		C9C38A406BBC03FF3C132610 /* Prediction.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41023A5BAF775B0754CD269C /* Prediction.swift */; };
+		CCF2AB77EE2D074D517DF41A /* trashnet_glass1.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 476911A19004516B2FE304A7 /* trashnet_glass1.jpg */; };
+		E38078FD81E0D6E6185CC8F7 /* trashnet_glass1.png in Resources */ = {isa = PBXBuildFile; fileRef = 61FEE54E24DFEC041CD1A162 /* trashnet_glass1.png */; };
+		D6D9888B4FC73E1C2A225D7F /* CameraPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = A748DBCB047F7B3C91227BEC /* CameraPreview.swift */; };
+		D7EC869F61DB138B98A1014B /* trashnet_paper1.jpg in Resources */ = {isa = PBXBuildFile; fileRef = A7E376158B32B478400CD7D6 /* trashnet_paper1.jpg */; };
+		03A39A9A3F84038DDC1B119B /* trashnet_paper1.png in Resources */ = {isa = PBXBuildFile; fileRef = 862ED3CDFFB54B354126C416 /* trashnet_paper1.png */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		53DF55A65A0763EEFE187482 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = BB85037C24CA679A917803E9 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 9080740BDAEA542A31E2B74A;
+			remoteInfo = SmartWaste;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		08999DFCD2975131F525E1A0 /* SmartWasteTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SmartWasteTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		41023A5BAF775B0754CD269C /* Prediction.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Prediction.swift; sourceTree = "<group>"; };
+		476911A19004516B2FE304A7 /* trashnet_glass1.jpg */ = {isa = PBXFileReference; includeInIndex = 1; path = trashnet_glass1.jpg; sourceTree = "<group>"; };
+		61FEE54E24DFEC041CD1A162 /* trashnet_glass1.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; path = trashnet_glass1.png; sourceTree = "<group>"; };
+		4A960A14C57DD41FD7698A3E /* ImageResizer.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ImageResizer.swift; sourceTree = "<group>"; };
+		5A3C0F7E91B24D6688E1D203 /* ObjectTracker.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ObjectTracker.swift; sourceTree = "<group>"; };
+		60B8295C382228DE4827F2B5 /* SmartWaste.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SmartWaste.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		65D82931A5145F78209D5A97 /* SmartWasteApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SmartWasteApp.swift; sourceTree = "<group>"; };
+		6F0AB2A486C49BFD7D024ACE /* trashnet_metal1.jpg */ = {isa = PBXFileReference; includeInIndex = 1; path = trashnet_metal1.jpg; sourceTree = "<group>"; };
+		B57CD2C3FE75BD7D3A275667 /* trashnet_metal1.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; path = trashnet_metal1.png; sourceTree = "<group>"; };
+		74398C2BF6A1C21AB8113204 /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		97DCAFCB7A0ED798849C4D8B /* ImageInput.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ImageInput.swift; sourceTree = "<group>"; };
+		5A3C0F7E91B24D6688E1D201 /* ObjectFinder.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ObjectFinder.swift; sourceTree = "<group>"; };
+		A748DBCB047F7B3C91227BEC /* CameraPreview.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CameraPreview.swift; sourceTree = "<group>"; };
+		A7E376158B32B478400CD7D6 /* trashnet_paper1.jpg */ = {isa = PBXFileReference; includeInIndex = 1; path = trashnet_paper1.jpg; sourceTree = "<group>"; };
+		862ED3CDFFB54B354126C416 /* trashnet_paper1.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; path = trashnet_paper1.png; sourceTree = "<group>"; };
+		B2286D8EF0D1403C0C63478B /* parity_reference.json */ = {isa = PBXFileReference; includeInIndex = 1; path = parity_reference.json; sourceTree = "<group>"; };
+		B9C2BDFA6455E17DBC9D1616 /* SmartWaste.mlpackage */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.mlpackage; path = SmartWaste.mlpackage; sourceTree = "<group>"; };
+		CC0C0BE6E6A39D0083F5AF7D /* SmartWasteTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SmartWasteTests.swift; sourceTree = "<group>"; };
+		D5F0E875B4B21C5B877D6D4F /* ContentView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		E01E9F7C588F00A20A3BA350 /* WasteClassifier.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WasteClassifier.swift; sourceTree = "<group>"; };
+		F6B29FB8F62808BC01C9C901 /* LiveClassifier.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LiveClassifier.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		21CEBC9FE23749E134A8FDA1 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CA0CC56CCCFC68F800BC04AB /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		1E327E0526BE5F84014F5A0E = {
+			isa = PBXGroup;
+			children = (
+				2359CA0EAEE6617463FCB010 /* Products */,
+				5E026AEC79CA97AE25AFA75E /* SmartWaste */,
+				4C3AFFE7AC1A6D2E591B5EA3 /* SmartWasteTests */,
+				CED072C90E0CFBA4C753A6E1 /* parity_images */,
+			);
+			sourceTree = "<group>";
+		};
+		2359CA0EAEE6617463FCB010 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				60B8295C382228DE4827F2B5 /* SmartWaste.app */,
+				08999DFCD2975131F525E1A0 /* SmartWasteTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		4C3AFFE7AC1A6D2E591B5EA3 /* SmartWasteTests */ = {
+			isa = PBXGroup;
+			children = (
+				CC0C0BE6E6A39D0083F5AF7D /* SmartWasteTests.swift */,
+			);
+			name = SmartWasteTests;
+			path = SmartWasteTests;
+			sourceTree = "<group>";
+		};
+		5226D0F794818E728D4CE01C /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				4A960A14C57DD41FD7698A3E /* ImageResizer.swift */,
+				5A3C0F7E91B24D6688E1D203 /* ObjectTracker.swift */,
+				41023A5BAF775B0754CD269C /* Prediction.swift */,
+			);
+			name = Core;
+			path = Core;
+			sourceTree = "<group>";
+		};
+		5E026AEC79CA97AE25AFA75E /* SmartWaste */ = {
+			isa = PBXGroup;
+			children = (
+				65D82931A5145F78209D5A97 /* SmartWasteApp.swift */,
+				D5F0E875B4B21C5B877D6D4F /* ContentView.swift */,
+				A748DBCB047F7B3C91227BEC /* CameraPreview.swift */,
+				F6B29FB8F62808BC01C9C901 /* LiveClassifier.swift */,
+				E01E9F7C588F00A20A3BA350 /* WasteClassifier.swift */,
+				97DCAFCB7A0ED798849C4D8B /* ImageInput.swift */,
+				5A3C0F7E91B24D6688E1D201 /* ObjectFinder.swift */,
+				5226D0F794818E728D4CE01C /* Core */,
+				8A8B2B509D98333DFCF3A34D /* Model */,
+				74398C2BF6A1C21AB8113204 /* Assets.xcassets */,
+			);
+			name = SmartWaste;
+			path = SmartWaste;
+			sourceTree = "<group>";
+		};
+		8A8B2B509D98333DFCF3A34D /* Model */ = {
+			isa = PBXGroup;
+			children = (
+				B9C2BDFA6455E17DBC9D1616 /* SmartWaste.mlpackage */,
+			);
+			name = Model;
+			path = Model;
+			sourceTree = "<group>";
+		};
+		CED072C90E0CFBA4C753A6E1 /* parity_images */ = {
+			isa = PBXGroup;
+			children = (
+				B2286D8EF0D1403C0C63478B /* parity_reference.json */,
+				476911A19004516B2FE304A7 /* trashnet_glass1.jpg */,
+				61FEE54E24DFEC041CD1A162 /* trashnet_glass1.png */,
+				6F0AB2A486C49BFD7D024ACE /* trashnet_metal1.jpg */,
+				B57CD2C3FE75BD7D3A275667 /* trashnet_metal1.png */,
+				A7E376158B32B478400CD7D6 /* trashnet_paper1.jpg */,
+				862ED3CDFFB54B354126C416 /* trashnet_paper1.png */,
+			);
+			name = parity_images;
+			path = ../tests/parity_images;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		9080740BDAEA542A31E2B74A /* SmartWaste */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C56DC65372E31AF4C0FE525E /* Build configuration list for PBXNativeTarget "SmartWaste" */;
+			buildPhases = (
+				91483530F3802C0B0E50E8DA /* Sources */,
+				CA0CC56CCCFC68F800BC04AB /* Frameworks */,
+				FFDE17A3DB9971642D6BBD02 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SmartWaste;
+			productName = SmartWaste;
+			productReference = 60B8295C382228DE4827F2B5 /* SmartWaste.app */;
+			productType = "com.apple.product-type.application";
+		};
+		F814B886E9FEF5306A6381B3 /* SmartWasteTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5E4931842418159ECBC01AA7 /* Build configuration list for PBXNativeTarget "SmartWasteTests" */;
+			buildPhases = (
+				F39F19589A395017C4133F83 /* Sources */,
+				21CEBC9FE23749E134A8FDA1 /* Frameworks */,
+				A176F80FB221D507BE8C2B04 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				D91EA757E515C0A1D7D420FF /* PBXTargetDependency */,
+			);
+			name = SmartWasteTests;
+			productName = SmartWasteTests;
+			productReference = 08999DFCD2975131F525E1A0 /* SmartWasteTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		BB85037C24CA679A917803E9 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					9080740BDAEA542A31E2B74A = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					F814B886E9FEF5306A6381B3 = {
+						CreatedOnToolsVersion = 16.0;
+						TestTargetID = 9080740BDAEA542A31E2B74A;
+					};
+				};
+			};
+			buildConfigurationList = 45516BDFEA649CDB0906C77A /* Build configuration list for PBXProject "SmartWaste" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 1E327E0526BE5F84014F5A0E;
+			minimizedProjectReferenceProxies = 0;
+			preferredProjectObjectVersion = 100;
+			productRefGroup = 2359CA0EAEE6617463FCB010 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				9080740BDAEA542A31E2B74A /* SmartWaste */,
+				F814B886E9FEF5306A6381B3 /* SmartWasteTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A176F80FB221D507BE8C2B04 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C991203DDF3DE1F1B1B71893 /* parity_reference.json in Resources */,
+				CCF2AB77EE2D074D517DF41A /* trashnet_glass1.jpg in Resources */,
+				E38078FD81E0D6E6185CC8F7 /* trashnet_glass1.png in Resources */,
+				C2AA059F138D1DD8388E4A4A /* trashnet_metal1.jpg in Resources */,
+				AF01CF721C1B090A5F0402AF /* trashnet_metal1.png in Resources */,
+				D7EC869F61DB138B98A1014B /* trashnet_paper1.jpg in Resources */,
+				03A39A9A3F84038DDC1B119B /* trashnet_paper1.png in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FFDE17A3DB9971642D6BBD02 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2BE4D599622DAD7F8C709535 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		91483530F3802C0B0E50E8DA /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2015F9E8408BDB73F8068507 /* SmartWasteApp.swift in Sources */,
+				71A58A3B0B488CF1849F4457 /* ContentView.swift in Sources */,
+				D6D9888B4FC73E1C2A225D7F /* CameraPreview.swift in Sources */,
+				41AFD7BA64ADEFF1ECB6A506 /* LiveClassifier.swift in Sources */,
+				AFF07E4B7641D6555123B2DF /* WasteClassifier.swift in Sources */,
+				A55276DF18669A4BA87ADAEB /* ImageInput.swift in Sources */,
+				5A3C0F7E91B24D6688E1D202 /* ObjectFinder.swift in Sources */,
+				44C2CC0EA5EAFD116C93557D /* ImageResizer.swift in Sources */,
+				5A3C0F7E91B24D6688E1D204 /* ObjectTracker.swift in Sources */,
+				C9C38A406BBC03FF3C132610 /* Prediction.swift in Sources */,
+				1A32910009520FB411273FB3 /* SmartWaste.mlpackage in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F39F19589A395017C4133F83 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2676873B58B728BEA1F226B8 /* SmartWasteTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		D91EA757E515C0A1D7D420FF /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = SmartWaste;
+			target = 9080740BDAEA542A31E2B74A /* SmartWaste */;
+			targetProxy = 53DF55A65A0763EEFE187482 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		63F675522395F2BCE9587573 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		8575632D558474F3153AD20F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = SmartWaste;
+				INFOPLIST_KEY_NSCameraUsageDescription = "SmartWaste uses the camera to recognise the material of a waste item. Images stay on this iPhone.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.omercagridr.SmartWaste;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		9CF518862802E4260B4201F5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		AE34B2E7BEBC4C405E11433A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.omercagridr.SmartWasteTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SmartWaste.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/SmartWaste";
+			};
+			name = Debug;
+		};
+		C2225E17BF70F6A53C8D0218 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_TESTABILITY = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = SmartWaste;
+				INFOPLIST_KEY_NSCameraUsageDescription = "SmartWaste uses the camera to recognise the material of a waste item. Images stay on this iPhone.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.omercagridr.SmartWaste;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		D90C5F5BA6F9346B74845CFC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.omercagridr.SmartWasteTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SmartWaste.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/SmartWaste";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		45516BDFEA649CDB0906C77A /* Build configuration list for PBXProject "SmartWaste" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				63F675522395F2BCE9587573 /* Debug */,
+				9CF518862802E4260B4201F5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5E4931842418159ECBC01AA7 /* Build configuration list for PBXNativeTarget "SmartWasteTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D90C5F5BA6F9346B74845CFC /* Release */,
+				AE34B2E7BEBC4C405E11433A /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C56DC65372E31AF4C0FE525E /* Build configuration list for PBXNativeTarget "SmartWaste" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8575632D558474F3153AD20F /* Release */,
+				C2225E17BF70F6A53C8D0218 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = BB85037C24CA679A917803E9 /* Project object */;
+}
